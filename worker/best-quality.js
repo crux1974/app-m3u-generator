@@ -102,7 +102,7 @@ export function bestQuality(text, base) {
 // доступ Actions: Read and write до потрібних репозиторіїв) і Cron Trigger «17 * * * *».
 const WORKFLOWS = [
   // [репозиторій, файл workflow, як часто: кожні N годин]
-  ["crux1974/Rock", "update.yml", 1],
+  ["crux1974/Rock", "update.yml", 4],
   ["crux1974/app-m3u-generator", "generate_playlists.yml", 24],
 ];
 
