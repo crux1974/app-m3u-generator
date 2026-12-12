@@ -165,6 +165,8 @@ export default {
     const SHORT = {
       "/r": "https://raw.githubusercontent.com/crux1974/Rock/main/router/setup.sh",
       "/c": "https://raw.githubusercontent.com/crux1974/Rock/main/router/check.sh",
+      "/o": "https://raw.githubusercontent.com/crux1974/Rock/main/router/oracle-tunnel.sh",
+      "/t": "https://raw.githubusercontent.com/crux1974/Rock/main/router/tunnel.sh",
     };
     if (SHORT[url.pathname]) {
       const r = await fetch(SHORT[url.pathname] + "?t=" + Date.now(), { cf: { cacheTtl: 0 } });
