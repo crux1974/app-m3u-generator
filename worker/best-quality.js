@@ -97,6 +97,66 @@ export function bestQuality(text, base) {
   return [...(header.length ? header : ["#EXTM3U"]), ...keep, inf, best.uri].join("\n") + "\n";
 }
 
+// --- Прихований рок-плейлист ---
+// GitHub Actions (crux1974/Rock) надсилає готовий плейлист сюди, підписуючи запит своїм OIDC-токеном
+// (без жодних паролів). Віддаємо його лише з ключем: /rock.m3u8?key=…  (ключі — секрет ROCK_KEYS, через кому)
+const OIDC_ISS = "https://token.actions.githubusercontent.com";
+const OIDC_AUD = "best-worker";
+const M3U = { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store", "access-control-allow-origin": "*" };
+
+function b64uBytes(s) {
+  const b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (s.length % 4)) % 4));
+  return Uint8Array.from(b, (c) => c.charCodeAt(0));
+}
+
+async function verifyGithubOidc(token) {
+  const parts = (token || "").split(".");
+  if (parts.length !== 3) throw new Error("bad token");
+  const header = JSON.parse(new TextDecoder().decode(b64uBytes(parts[0])));
+  const claims = JSON.parse(new TextDecoder().decode(b64uBytes(parts[1])));
+  const jwks = await (await fetch(OIDC_ISS + "/.well-known/jwks", { cf: { cacheTtl: 3600 } })).json();
+  const jwk = jwks.keys.find((k) => k.kid === header.kid);
+  if (!jwk || header.alg !== "RS256") throw new Error("unknown key");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64uBytes(parts[2]),
+    new TextEncoder().encode(parts[0] + "." + parts[1]));
+  const now = Date.now() / 1000;
+  if (!ok || claims.iss !== OIDC_ISS || claims.aud !== OIDC_AUD || claims.exp < now ||
+      claims.repository !== "crux1974/Rock" || claims.ref !== "refs/heads/main") throw new Error("denied");
+  return claims;
+}
+
+function rockKeyOk(env, k) {
+  const keys = (env.ROCK_KEYS || "").split(",").map((x) => x.trim()).filter(Boolean);
+  return !!k && keys.includes(k);
+}
+
+async function rock(request, env, url) {
+  if (!env.ROCK) return new Response("KV не підключено\n", { status: 500 });
+  if (url.pathname === "/rock/upload" && request.method === "POST") {
+    try {
+      await verifyGithubOidc((request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""));
+    } catch (e) {
+      return new Response("Forbidden\n", { status: 403 });
+    }
+    const body = await request.text();
+    const data = JSON.parse(body);
+    if (typeof data.playlist !== "string" || !data.playlist.startsWith("#EXTM3U")) return new Response("bad\n", { status: 400 });
+    await env.ROCK.put("bundle", body);
+    return new Response("saved " + Object.keys(data.channels || {}).length + "\n");
+  }
+  const k = url.searchParams.get("key");
+  if (!rockKeyOk(env, k)) return new Response("Forbidden\n", { status: 403 });
+  const data = await env.ROCK.get("bundle", "json");
+  if (!data) return new Response("ще немає\n", { status: 404 });
+  if (url.pathname === "/rock.m3u8") {
+    return new Response(data.playlist.replaceAll("__KEY__", encodeURIComponent(k)), { headers: M3U });
+  }
+  const m = url.pathname.match(/^\/rock\/ch\/([\w-]+)\.m3u8$/);
+  if (m && data.channels && data.channels[m[1]]) return new Response(data.channels[m[1]], { headers: M3U });
+  return new Response("Not found\n", { status: 404 });
+}
+
 // --- Надійний розклад замість cron GitHub (той часто пропускає запуски) ---
 // Потрібно в налаштуваннях воркера: секрет GH_TOKEN (GitHub fine-grained token,
 // доступ Actions: Read and write до потрібних репозиторіїв) і Cron Trigger «17 * * * *».
@@ -175,6 +235,7 @@ export default {
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
       });
     }
+    if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
