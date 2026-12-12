@@ -161,6 +161,18 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Короткі адреси для роутера: curl -sL best.vital-shevchuk.workers.dev/r | sh
+    const SHORT = {
+      "/r": "https://raw.githubusercontent.com/crux1974/Rock/main/router/setup.sh",
+      "/c": "https://raw.githubusercontent.com/crux1974/Rock/main/router/check.sh",
+    };
+    if (SHORT[url.pathname]) {
+      const r = await fetch(SHORT[url.pathname] + "?t=" + Date.now(), { cf: { cacheTtl: 0 } });
+      return new Response(await r.text(), {
+        status: r.status,
+        headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
