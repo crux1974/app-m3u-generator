@@ -61,7 +61,12 @@ def stream_url(url):
     """Повертає посилання для плейлиста (через воркер «найвищої якості», якщо він заданий)."""
     if not BEST_PROXY or not url:
         return url
-    return f"{BEST_PROXY}/best?u={quote(url, safe='')}"
+    proxied = f"{BEST_PROXY}/best?u={quote(url, safe='')}"
+    # Плеєр LG (webOS) розпізнає HLS лише за закінченням «.m3u8» — без нього вічно буферизує
+    # (саме тому не грали Samsung TV Plus: їхні посилання jmp2.uk/stvp-… без розширення)
+    if not proxied.lower().endswith('.m3u8'):
+        proxied += '&f=.m3u8'
+    return proxied
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)

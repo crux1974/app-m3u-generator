@@ -157,6 +157,28 @@ async function rock(request, env, url) {
   return new Response("Not found\n", { status: 404 });
 }
 
+// Samsung TV Plus (MediaTailor): плеєр LG (webOS) вічно буферизує, якщо отримує master-плейлист
+// або плейлист прямо з сесії Samsung. Тому віддаємо одразу media-плейлист найвищої якості,
+// щоразу зі свіжої сесії — плеєр сам перезапитує те саме посилання кожні кілька секунд.
+async function liveMedia(src) {
+  try {
+    const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+    const text = await m.text();
+    const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, m.url || src) : null;
+    if (!best) return new Response(absolutize(text, m.url || src), { headers: M3U });
+    const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
+    const v = await fetch(vurl, { headers: { "User-Agent": UA } });
+    if (!v.ok) return new Response("upstream " + v.status + "\n", { status: 502 });
+    return new Response(absolutize(await v.text(), v.url || vurl), { headers: M3U });
+  } catch (e) {
+    return new Response("upstream error\n", { status: 502 });
+  }
+}
+
+function isSamsung(src) {
+  return /^https?:\/\/jmp2\.uk\/stvp-/.test(src);
+}
+
 // --- Надійний розклад замість cron GitHub (той часто пропускає запуски) ---
 // Потрібно в налаштуваннях воркера: секрет GH_TOKEN (GitHub fine-grained token,
 // доступ Actions: Read and write до потрібних репозиторіїв) і Cron Trigger «17 * * * *».
@@ -236,23 +258,10 @@ export default {
       });
     }
     if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
-    // Samsung TV Plus: плейлист каналу (variant) віддаємо через воркер, щоразу зі свіжою сесією.
-    // Пряме посилання на сесію Samsung/MediaTailor плеєр LG (webOS) не відтворює — вічна буферизація.
     if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
       const src = url.searchParams.get("u");
       if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
-      try {
-        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
-        const text = await m.text();
-        const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, m.url || src) : null;
-        if (!best) return new Response(absolutize(text, m.url || src), { headers: M3U });
-        const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
-        const v = await fetch(vurl, { headers: { "User-Agent": UA } });
-        if (!v.ok) return new Response("upstream " + v.status + "\n", { status: 502 });
-        return new Response(absolutize(await v.text(), v.url || vurl), { headers: M3U });
-      } catch (e) {
-        return new Response("upstream error\n", { status: 502 });
-      }
+      return liveMedia(src);
     }
 
     if (url.pathname === "/status") {
@@ -270,6 +279,8 @@ export default {
 
     const src = url.searchParams.get("u");
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
+
+    if (isSamsung(src)) return liveMedia(src);
 
     let resp;
     try {
@@ -289,12 +300,7 @@ export default {
         headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store" },
       });
     }
-    // Сесії Samsung TV Plus (MediaTailor) ведемо через /live — див. коментар біля нього
-    let body = out;
-    if (/^https?:\/\/jmp2\.uk\/stvp-/.test(src) || /\/v1\/master\//.test(finalUrl)) {
-      const live = `${url.origin}/live.m3u8?u=${encodeURIComponent(src)}`;
-      body = out.split("\n").map((l) => (l && !l.startsWith("#") ? live : l)).join("\n");
-    }
+    const body = out;
     return new Response(body, {
       headers: {
         "content-type": "application/vnd.apple.mpegurl",
