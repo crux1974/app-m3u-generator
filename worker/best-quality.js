@@ -264,6 +264,20 @@ export default {
       return liveMedia(src);
     }
 
+    // Твій плейлист з app.m3u.in (m3u.work), виправлений для LG: /lg/<код>.m3u
+    // Посилання воркера без закінчення «.m3u8» отримують «&f=.m3u8» — плеєр LG без нього не грає.
+    const lgp = url.pathname.match(/^\/lg\/([A-Za-z0-9]{3,16})\.m3u8?$/);
+    if (lgp) {
+      const r = await fetch(`https://m3u.work/${lgp[1]}`, { headers: { "User-Agent": UA } });
+      if (!r.ok) return new Response("m3u.work " + r.status + "\n", { status: 502 });
+      const me = url.origin + "/best?";
+      const out = (await r.text()).split("\n").map((l) => {
+        const t = l.trim();
+        return t.startsWith(me) && !t.toLowerCase().endsWith(".m3u8") ? t + "&f=.m3u8" : l;
+      }).join("\n");
+      return new Response(out, { headers: { "content-type": "audio/x-mpegurl; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
+    }
+
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
