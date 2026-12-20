@@ -280,6 +280,59 @@ export default {
       return new Response(out, { headers: { "content-type": "audio/x-mpegurl; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
     }
 
+    // ТИМЧАСОВО: розбір Vevo Rock (Samsung) на LG
+    if (url.pathname.startsWith("/lgtest/")) {
+      const VEVO = "https://jmp2.uk/stvp-USBD3000145P";
+      const H = { "access-control-allow-origin": "*", "cache-control": "no-store" };
+      const st = url.pathname.match(/^\/lgtest\/V\/(index\.m3u8|s[0-9]\.ts)$/);
+      if (st) {
+        const r = await fetch(`https://raw.githubusercontent.com/crux1974/Rock/lgtest/lgtest/V/${st[1]}`);
+        return new Response(r.body, { status: r.status, headers: { ...H, "content-type": st[1].endsWith(".ts") ? "video/mp2t" : "application/vnd.apple.mpegurl" } });
+      }
+      if (url.pathname === "/lgtest/seg") {
+        const su = url.searchParams.get("u");
+        if (!su || !allowed(su)) return new Response("bad\n", { status: 400 });
+        const r = await fetch(su, { headers: { "User-Agent": UA } });
+        return new Response(r.body, { status: r.status, headers: { ...H, "content-type": "video/mp2t" } });
+      }
+      const lv = url.pathname.match(/^\/lgtest\/vevo\/([PQ])\.m3u8$/);
+      if (lv) {
+        const m = await fetch(VEVO, { headers: { "User-Agent": UA }, redirect: "follow" });
+        const vurl = bestQuality(await m.text(), m.url || VEVO).split("\n").filter((l) => l && !l.startsWith("#")).pop();
+        const v = await fetch(vurl, { headers: { "User-Agent": UA } });
+        let lines = absolutize(await v.text(), v.url || vurl).split("\n");
+        if (lv[1] === "P") {
+          lines = lines.map((l) => (l && !l.startsWith("#") ? `${url.origin}/lgtest/seg?u=${encodeURIComponent(l)}` : l));
+        } else {
+          // Q: позначаємо межі між кліпами (#EXT-X-DISCONTINUITY), версія 3, без дат
+          const out = []; let prev = null;
+          for (const l of lines) {
+            if (/^#EXT-X-PROGRAM-DATE-TIME/.test(l)) continue;
+            if (l && !l.startsWith("#")) {
+              const asset = (l.match(/\/v8\/([^/]+)\/([^/]+)\//) || []).slice(1).join("/");
+              if (prev !== null && asset !== prev) { const last = out.pop(); out.push("#EXT-X-DISCONTINUITY", last); }
+              prev = asset;
+            }
+            out.push(l.replace(/^#EXT-X-VERSION:\d+/, "#EXT-X-VERSION:3"));
+          }
+          lines = out;
+        }
+        return new Response(lines.join("\n"), { headers: { ...H, "content-type": "application/vnd.apple.mpegurl" } });
+      }
+      if (url.pathname === "/lgtest/probe") {
+        const rep = [`colo ${request.cf && request.cf.colo} country ${request.cf && request.cf.country}`];
+        try {
+          const m = await fetch(VEVO, { headers: { "User-Agent": UA }, redirect: "follow" });
+          const mt = await m.text(); rep.push(`master ${m.status}`);
+          const vurl = bestQuality(mt, m.url || VEVO).split("\n").filter((l) => l && !l.startsWith("#")).pop();
+          const v = await fetch(vurl, { headers: { "User-Agent": UA } }); const vt = await v.text(); rep.push(`variant ${v.status}`);
+          const seg = absolutize(vt, v.url || vurl).split("\n").filter((l) => l && !l.startsWith("#")).pop();
+          const sg = await fetch(seg, { headers: { "User-Agent": UA } }); rep.push(`segment ${sg.status} ${sg.headers.get("content-length")}`);
+        } catch (e) { rep.push("error " + e.message); }
+        return new Response(rep.join("\n") + "\n", { headers: { ...H, "content-type": "text/plain; charset=utf-8" } });
+      }
+    }
+
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
