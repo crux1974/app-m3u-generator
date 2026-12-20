@@ -236,37 +236,25 @@ export default {
       });
     }
     if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
-    // ТИМЧАСОВО: живий тест LG — плейлист Samsung через воркер (D — як є, E — спрощені теги)
-    const lgl = url.pathname.match(/^\/lgtest\/live\/([DEF])\.m3u8$/);
-    if (lgl) {
-      const src = "https://jmp2.uk/stvp-USBB2300004KV";
-      const m = await fetch(src, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow" });
-      const best = bestQuality(await m.text(), m.url || src);
-      const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
-      const v = await fetch(vurl);
-      let txt = absolutize(await v.text(), v.url || vurl);
-      if (lgl[1] === "F") {
-        txt = txt.split("\n").map((l) => (l && !l.startsWith("#") ? `${url.origin}/lgtest/seg?u=${encodeURIComponent(l)}` : l)).join("\n");
+    // Samsung TV Plus: плейлист каналу (variant) віддаємо через воркер, щоразу зі свіжою сесією.
+    // Пряме посилання на сесію Samsung/MediaTailor плеєр LG (webOS) не відтворює — вічна буферизація.
+    if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
+      const src = url.searchParams.get("u");
+      if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
+      try {
+        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+        const text = await m.text();
+        const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, m.url || src) : null;
+        if (!best) return new Response(absolutize(text, m.url || src), { headers: M3U });
+        const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
+        const v = await fetch(vurl, { headers: { "User-Agent": UA } });
+        if (!v.ok) return new Response("upstream " + v.status + "\n", { status: 502 });
+        return new Response(absolutize(await v.text(), v.url || vurl), { headers: M3U });
+      } catch (e) {
+        return new Response("upstream error\n", { status: 502 });
       }
-      if (lgl[1] === "E") {
-        txt = txt.split("\n").filter((l) => !/^#EXT-X-(PROGRAM-DATE-TIME|DISCONTINUITY-SEQUENCE)/.test(l))
-          .map((l) => l.replace(/^#EXT-X-VERSION:\d+/, "#EXT-X-VERSION:3")).join("\n");
-      }
-      return new Response(txt, { headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store", "access-control-allow-origin": "*" } });
     }
-    if (url.pathname === "/lgtest/seg") {
-      const su = url.searchParams.get("u");
-      if (!su || !allowed(su)) return new Response("bad\n", { status: 400 });
-      const r = await fetch(su);
-      return new Response(r.body, { status: r.status, headers: { "content-type": "video/mp2t", "access-control-allow-origin": "*" } });
-    }
-    // ТИМЧАСОВО: тест відтворення на LG (файли в гілці lgtest репозиторію Rock)
-    const lg = url.pathname.match(/^\/lgtest\/([ABC])\/(index\.m3u8|s[0-9]\.ts)$/);
-    if (lg) {
-      const r = await fetch(`https://raw.githubusercontent.com/crux1974/Rock/lgtest/lgtest/${lg[1]}/${lg[2]}`);
-      const ct = lg[2].endsWith(".ts") ? "video/mp2t" : "application/vnd.apple.mpegurl";
-      return new Response(r.body, { status: r.status, headers: { "content-type": ct, "access-control-allow-origin": "*", "cache-control": "public, max-age=300" } });
-    }
+
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
@@ -301,7 +289,13 @@ export default {
         headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store" },
       });
     }
-    return new Response(out, {
+    // Сесії Samsung TV Plus (MediaTailor) ведемо через /live — див. коментар біля нього
+    let body = out;
+    if (/^https?:\/\/jmp2\.uk\/stvp-/.test(src) || /\/v1\/master\//.test(finalUrl)) {
+      const live = `${url.origin}/live.m3u8?u=${encodeURIComponent(src)}`;
+      body = out.split("\n").map((l) => (l && !l.startsWith("#") ? live : l)).join("\n");
+    }
+    return new Response(body, {
       headers: {
         "content-type": "application/vnd.apple.mpegurl",
         "cache-control": "no-store",
