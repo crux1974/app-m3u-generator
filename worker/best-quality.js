@@ -236,6 +236,13 @@ export default {
       });
     }
     if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
+    // ТИМЧАСОВО: тест відтворення на LG (файли в гілці lgtest репозиторію Rock)
+    const lg = url.pathname.match(/^\/lgtest\/([ABC])\/(index\.m3u8|s[0-9]\.ts)$/);
+    if (lg) {
+      const r = await fetch(`https://raw.githubusercontent.com/crux1974/Rock/lgtest/lgtest/${lg[1]}/${lg[2]}`);
+      const ct = lg[2].endsWith(".ts") ? "video/mp2t" : "application/vnd.apple.mpegurl";
+      return new Response(r.body, { status: r.status, headers: { "content-type": ct, "access-control-allow-origin": "*", "cache-control": "public, max-age=300" } });
+    }
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
