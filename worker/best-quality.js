@@ -50,7 +50,7 @@ function absolutize(text, base) {
     .join("\n");
 }
 
-export function bestQuality(text, base) {
+export function bestQuality(text, base, maxH = 0) {
   const lines = absolutize(text, base).split("\n");
   const header = [];
   const media = [];
@@ -81,7 +81,9 @@ export function bestQuality(text, base) {
     const a = score(x), b = score(y);
     return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
   });
-  const best = variants[0];
+  // maxH — обмеження висоти кадру (напр. 720 для надто «важких» каналів); якщо нічого не підходить — найнижча
+  const fit = maxH ? variants.filter((v) => !score(v)[0] || score(v)[0] <= maxH) : variants;
+  const best = fit.length ? fit[0] : variants[variants.length - 1];
   const attrs = parseAttrs(best.inf);
 
   // Лишаємо звук обраної якості і вбудовані CC; окремі субтитри прибираємо
@@ -160,11 +162,11 @@ async function rock(request, env, url) {
 // Samsung TV Plus (MediaTailor): плеєр LG (webOS) вічно буферизує, якщо отримує master-плейлист
 // або плейлист прямо з сесії Samsung. Тому віддаємо одразу media-плейлист найвищої якості,
 // щоразу зі свіжої сесії — плеєр сам перезапитує те саме посилання кожні кілька секунд.
-async function liveMedia(src) {
+async function liveMedia(src, maxH = 0) {
   try {
     const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
     const text = await m.text();
-    const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, m.url || src) : null;
+    const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, m.url || src, maxH) : null;
     if (!best) return new Response(absolutize(text, m.url || src), { headers: M3U });
     const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
     const v = await fetch(vurl, { headers: { "User-Agent": UA } });
@@ -261,7 +263,7 @@ export default {
     if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
       const src = url.searchParams.get("u");
       if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
-      return liveMedia(src);
+      return liveMedia(src, Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0));
     }
 
     // Твій плейлист з app.m3u.in (m3u.work), виправлений для LG: /lg/<код>.m3u
@@ -294,7 +296,8 @@ export default {
     const src = url.searchParams.get("u");
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
 
-    if (isSamsung(src)) return liveMedia(src);
+    const maxH = Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0);
+    if (isSamsung(src)) return liveMedia(src, maxH);
 
     let resp;
     try {
@@ -306,7 +309,7 @@ export default {
 
     const finalUrl = resp.url || src;
     const text = await resp.text();
-    const out = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, finalUrl) : null;
+    const out = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, finalUrl, maxH) : null;
 
     if (!out) {
       // Не master-плейлист: віддаємо як є, але з абсолютними шляхами

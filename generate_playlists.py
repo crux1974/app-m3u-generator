@@ -57,11 +57,22 @@ def check_best_proxy():
     BEST_PROXY = ''
 
 
+# «Важкі» канали, для яких беремо не найвищу якість, а обмежену висоту кадру (плеєр LG не встигає)
+# ключ — частина посилання, значення — максимальна висота кадру
+LIGHTER = {
+    'stvp-USBD3000145P': 720,   # Vevo Rock (Samsung TV Plus США): 1080p ≈ 8 Мбіт/с → 720p ≈ 4 Мбіт/с
+}
+
+
 def stream_url(url):
     """Повертає посилання для плейлиста (через воркер «найвищої якості», якщо він заданий)."""
     if not BEST_PROXY or not url:
         return url
     proxied = f"{BEST_PROXY}/best?u={quote(url, safe='')}"
+    for key, h in LIGHTER.items():
+        if key in url:
+            proxied += f'&h={h}'
+            break
     # Плеєр LG (webOS) розпізнає HLS лише за закінченням «.m3u8» — без нього вічно буферизує
     # (саме тому не грали Samsung TV Plus: їхні посилання jmp2.uk/stvp-… без розширення)
     if not proxied.lower().endswith('.m3u8'):
