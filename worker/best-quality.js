@@ -236,6 +236,30 @@ export default {
       });
     }
     if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
+    // ТИМЧАСОВО: живий тест LG — плейлист Samsung через воркер (D — як є, E — спрощені теги)
+    const lgl = url.pathname.match(/^\/lgtest\/live\/([DEF])\.m3u8$/);
+    if (lgl) {
+      const src = "https://jmp2.uk/stvp-USBB2300004KV";
+      const m = await fetch(src, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow" });
+      const best = bestQuality(await m.text(), m.url || src);
+      const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
+      const v = await fetch(vurl);
+      let txt = absolutize(await v.text(), v.url || vurl);
+      if (lgl[1] === "F") {
+        txt = txt.split("\n").map((l) => (l && !l.startsWith("#") ? `${url.origin}/lgtest/seg?u=${encodeURIComponent(l)}` : l)).join("\n");
+      }
+      if (lgl[1] === "E") {
+        txt = txt.split("\n").filter((l) => !/^#EXT-X-(PROGRAM-DATE-TIME|DISCONTINUITY-SEQUENCE)/.test(l))
+          .map((l) => l.replace(/^#EXT-X-VERSION:\d+/, "#EXT-X-VERSION:3")).join("\n");
+      }
+      return new Response(txt, { headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store", "access-control-allow-origin": "*" } });
+    }
+    if (url.pathname === "/lgtest/seg") {
+      const su = url.searchParams.get("u");
+      if (!su || !allowed(su)) return new Response("bad\n", { status: 400 });
+      const r = await fetch(su);
+      return new Response(r.body, { status: r.status, headers: { "content-type": "video/mp2t", "access-control-allow-origin": "*" } });
+    }
     // ТИМЧАСОВО: тест відтворення на LG (файли в гілці lgtest репозиторію Rock)
     const lg = url.pathname.match(/^\/lgtest\/([ABC])\/(index\.m3u8|s[0-9]\.ts)$/);
     if (lg) {
