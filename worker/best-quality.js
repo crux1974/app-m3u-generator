@@ -202,6 +202,29 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "") {
   }
 }
 
+// Samsung/MediaTailor завжди пише EXT-X-DISCONTINUITY-SEQUENCE:0, навіть коли мітка
+// EXT-X-DISCONTINUITY (межа між кліпами) вже «виїхала» з вікна плейлиста. За стандартом
+// лічильник має зрости — інакше плеєр плутає час і зависає (чорний екран). Рахуємо самі.
+function fixDiscSeq(text, st) {
+  const lines = text.split("\n");
+  const first = parseInt((text.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/) || [])[1] || "0", 10);
+  const base = parseInt((text.match(/#EXT-X-DISCONTINUITY-SEQUENCE:(\d+)/) || [])[1] || "0", 10);
+  st.discs = st.discs || new Set();
+  let seq = first, pending = false;
+  for (const l of lines) {
+    if (l.startsWith("#EXT-X-DISCONTINUITY") && !l.startsWith("#EXT-X-DISCONTINUITY-SEQUENCE")) pending = true;
+    else if (l && !l.startsWith("#")) { if (pending) st.discs.add(seq); pending = false; seq++; }
+  }
+  st.pruned = st.pruned || 0;
+  let gone = 0;
+  for (const n of st.discs) {
+    if (n < first - 5000) { st.discs.delete(n); st.pruned++; }
+    else if (n < first) gone++;
+  }
+  st.gone = Math.max(st.gone || 0, gone + st.pruned); // лише зростає
+  return lines.map((l) => (l.startsWith("#EXT-X-DISCONTINUITY-SEQUENCE:") ? `#EXT-X-DISCONTINUITY-SEQUENCE:${base + st.gone}` : l)).join("\n");
+}
+
 // Durable Object у США: робить запит від імені американської адреси Cloudflare
 export class UsFetch {
   constructor(state, env) {
@@ -235,7 +258,7 @@ export class UsFetch {
       const v = await fetch(s.vurl, { headers: { "User-Agent": UA } });
       if (v.ok) {
         const txt = await v.text();
-        if (txt.includes("#EXTINF")) return new Response(absolutize(txt, v.url || s.vurl), { headers: M3U });
+        if (txt.includes("#EXTINF")) return new Response(fixDiscSeq(absolutize(txt, v.url || s.vurl), s), { headers: M3U });
       }
       this.sessions.delete(key); s = null; // сесія протухла — відкриємо нову
     }
