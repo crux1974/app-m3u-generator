@@ -162,18 +162,52 @@ async function rock(request, env, url) {
 // Samsung TV Plus (MediaTailor): плеєр LG (webOS) вічно буферизує, якщо отримує master-плейлист
 // або плейлист прямо з сесії Samsung. Тому віддаємо одразу media-плейлист найвищої якості,
 // щоразу зі свіжої сесії — плеєр сам перезапитує те саме посилання кожні кілька секунд.
-async function liveMedia(src, maxH = 0) {
+// Деякі канали Samsung TV Plus показують лише в США (Samsung відповідає 403 на запит з Європи).
+// Тоді беремо плейлисти через Durable Object, закріплений у Північній Америці (UsFetch нижче),
+// а шматочки відео — теж через нього (/us/seg), бо їх видають лише туди ж.
+function usStub(env) {
+  return env.US.get(env.US.idFromName("us-east-1"), { locationHint: "enam" });
+}
+
+async function viaUS(env, target) {
+  return usStub(env).fetch("https://us/fetch?u=" + encodeURIComponent(target));
+}
+
+async function liveMedia(src, maxH = 0, env = {}, origin = "") {
   try {
-    const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+    let us = false;
+    let m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+    if ((m.status === 403 || m.status === 451) && env.US) {
+      m = await viaUS(env, src);
+      us = true;
+    }
+    const base = m.headers.get("x-final-url") || m.url || src;
     const text = await m.text();
-    const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, m.url || src, maxH) : null;
-    if (!best) return new Response(absolutize(text, m.url || src), { headers: M3U });
+    const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, base, maxH) : null;
+    if (!best) return new Response(absolutize(text, base), { headers: M3U });
     const vurl = best.split("\n").filter((l) => l && !l.startsWith("#")).pop();
-    const v = await fetch(vurl, { headers: { "User-Agent": UA } });
+    const v = us ? await viaUS(env, vurl) : await fetch(vurl, { headers: { "User-Agent": UA } });
     if (!v.ok) return new Response("upstream " + v.status + "\n", { status: 502 });
-    return new Response(absolutize(await v.text(), v.url || vurl), { headers: M3U });
+    let out = absolutize(await v.text(), v.headers.get("x-final-url") || v.url || vurl);
+    if (us && origin) {
+      out = out.split("\n").map((l) => (l && !l.startsWith("#") ? `${origin}/us/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
+    }
+    return new Response(out, { headers: M3U });
   } catch (e) {
     return new Response("upstream error\n", { status: 502 });
+  }
+}
+
+// Durable Object у США: робить запит від імені американської адреси Cloudflare
+export class UsFetch {
+  constructor(state, env) {}
+  async fetch(request) {
+    const u = new URL(request.url).searchParams.get("u");
+    if (!u) return new Response("bad\n", { status: 400 });
+    const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow" });
+    const h = new Headers(r.headers);
+    h.set("x-final-url", r.url || u);
+    return new Response(r.body, { status: r.status, headers: h });
   }
 }
 
@@ -263,7 +297,7 @@ export default {
     if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
       const src = url.searchParams.get("u");
       if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
-      return liveMedia(src, Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0));
+      return liveMedia(src, Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0), env, url.origin);
     }
 
     // Твій плейлист з app.m3u.in (m3u.work), виправлений для LG: /lg/<код>.m3u
@@ -278,6 +312,22 @@ export default {
         return t.startsWith(me) && !t.toLowerCase().endsWith(".m3u8") ? t + "&f=.m3u8" : l;
       }).join("\n");
       return new Response(out, { headers: { "content-type": "audio/x-mpegurl; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
+    }
+
+    if (url.pathname === "/us/seg" && env.US) {
+      const su = url.searchParams.get("u");
+      if (!su || !allowed(su)) return new Response("Bad or not allowed URL\n", { status: 400 });
+      const r = await viaUS(env, su);
+      const h = { "content-type": "video/mp2t", "access-control-allow-origin": "*", "cache-control": "no-store" };
+      const len = r.headers.get("content-length");
+      if (len) h["content-length"] = len;
+      return new Response(r.body, { status: r.status, headers: h });
+    }
+    if (url.pathname === "/us/probe" && env.US) {
+      const t = await (await viaUS(env, "https://www.cloudflare.com/cdn-cgi/trace")).text();
+      const loc = (t.match(/^loc=.*$/m) || [""])[0], colo = (t.match(/^colo=.*$/m) || [""])[0];
+      const m = await viaUS(env, "https://jmp2.uk/stvp-USBD3000145P");
+      return new Response(`DO ${colo} ${loc}\nvevo master ${m.status}\nyou: ${request.cf && request.cf.colo} ${request.cf && request.cf.country}\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
     }
 
     if (url.pathname === "/status") {
@@ -297,7 +347,7 @@ export default {
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
 
     const maxH = Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0);
-    if (isSamsung(src)) return liveMedia(src, maxH);
+    if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin);
 
     let resp;
     try {
