@@ -178,8 +178,12 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "") {
     let us = false;
     let m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
     if ((m.status === 403 || m.status === 451) && env.US) {
-      m = await viaUS(env, src);
-      us = true;
+      // канал лише для США: список шматочків — зі сталої американської сесії, відео — через /us/seg
+      const r = await usStub(env).fetch(`https://us/media?u=${encodeURIComponent(src)}&h=${maxH}`);
+      if (!r.ok) return new Response("upstream " + r.status + "\n", { status: 502 });
+      let txt = await r.text();
+      if (origin) txt = txt.split("\n").map((l) => (l && !l.startsWith("#") ? `${origin}/us/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
+      return new Response(txt, { headers: M3U });
     }
     const base = m.headers.get("x-final-url") || m.url || src;
     const text = await m.text();
@@ -200,14 +204,42 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "") {
 
 // Durable Object у США: робить запит від імені американської адреси Cloudflare
 export class UsFetch {
-  constructor(state, env) {}
+  constructor(state, env) {
+    this.sessions = new Map(); // src|h -> { vurl, ts }
+  }
   async fetch(request) {
-    const u = new URL(request.url).searchParams.get("u");
+    const q = new URL(request.url);
+    if (q.pathname === "/media") return this.media(q.searchParams.get("u"), parseInt(q.searchParams.get("h") || "0", 10) || 0);
+    const u = q.searchParams.get("u");
     if (!u) return new Response("bad\n", { status: 400 });
     const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow" });
     const h = new Headers(r.headers);
     h.set("x-final-url", r.url || u);
     return new Response(r.body, { status: r.status, headers: h });
+  }
+  // Живий media-плейлист з ОДНІЄЇ сесії Samsung: master відкриваємо раз, далі лише оновлюємо
+  // той самий variant (як робить справжній плеєр). Нова сесія — якщо стара зникла або старша 2 год.
+  async media(src, maxH) {
+    const key = src + "|" + maxH;
+    let s = this.sessions.get(key);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!s || Date.now() - s.ts > 2 * 3600e3) {
+        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+        if (!m.ok) return new Response("master " + m.status + "\n", { status: 502 });
+        const base = m.url || src, text = await m.text();
+        const best = text.includes("#EXT-X-STREAM-INF") ? bestQuality(text, base, maxH) : null;
+        const vurl = best ? best.split("\n").filter((l) => l && !l.startsWith("#")).pop() : base;
+        s = { vurl, ts: Date.now() };
+        this.sessions.set(key, s);
+      }
+      const v = await fetch(s.vurl, { headers: { "User-Agent": UA } });
+      if (v.ok) {
+        const txt = await v.text();
+        if (txt.includes("#EXTINF")) return new Response(absolutize(txt, v.url || s.vurl), { headers: M3U });
+      }
+      this.sessions.delete(key); s = null; // сесія протухла — відкриємо нову
+    }
+    return new Response("upstream\n", { status: 502 });
   }
 }
 
