@@ -193,6 +193,11 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "") {
     let out = absolutize(await v.text(), v.headers.get("x-final-url") || v.url || vurl);
     if (us && origin) {
       out = out.split("\n").map((l) => (l && !l.startsWith("#") ? `${origin}/us/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
+      // правильний лічильник меж між кліпами (стан тримає Durable Object, бо сесії щоразу нові)
+      try {
+        const d = await usStub(env).fetch("https://us/ds?k=" + encodeURIComponent(src + "|" + maxH), { method: "POST", body: out });
+        if (d.ok) out = await d.text();
+      } catch (e) {}
     }
     return new Response(out, { headers: M3U });
   } catch (e) {
@@ -230,6 +235,13 @@ export class UsFetch {
   }
   async fetch(request) {
     const q = new URL(request.url);
+    if (q.pathname === "/ds") {
+      this.ds = this.ds || new Map();
+      const k = q.searchParams.get("k") || "";
+      const st = this.ds.get(k) || {};
+      this.ds.set(k, st);
+      return new Response(fixDiscSeq(await request.text(), st), { headers: M3U });
+    }
     if (q.pathname === "/media") return this.media(q.searchParams.get("u"), parseInt(q.searchParams.get("h") || "0", 10) || 0);
     const u = q.searchParams.get("u");
     if (!u) return new Response("bad\n", { status: 400 });
