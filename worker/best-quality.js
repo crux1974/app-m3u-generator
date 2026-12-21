@@ -324,12 +324,28 @@ export default {
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (url.pathname === "/us/probe" && env.US) {
+      // діагностика: звідки бачить Samsung і чи пускають шматочки відео напряму
+      const rep = [`ти: ${request.cf && request.cf.colo} ${request.cf && request.cf.country}`];
       const t = await (await viaUS(env, "https://www.cloudflare.com/cdn-cgi/trace")).text();
-      const loc = (t.match(/^loc=.*$/m) || [""])[0], colo = (t.match(/^colo=.*$/m) || [""])[0];
-      const m = await viaUS(env, "https://jmp2.uk/stvp-USBD3000145P");
-      return new Response(`DO ${colo} ${loc}\nvevo master ${m.status}\nyou: ${request.cf && request.cf.colo} ${request.cf && request.cf.country}\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+      rep.push("сервер США: " + ((t.match(/^colo=.*$/m) || [""])[0]));
+      const src = "https://jmp2.uk/stvp-USBD3000145P";
+      const d = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+      rep.push(`master напряму: ${d.status}`);
+      const m = await viaUS(env, src);
+      const vurl = bestQuality(await m.text(), m.headers.get("x-final-url") || src).split("\n").filter((l) => l && !l.startsWith("#")).pop();
+      const v = await viaUS(env, vurl);
+      const segs = absolutize(await v.text(), v.headers.get("x-final-url") || vurl).split("\n").filter((l) => l && !l.startsWith("#"));
+      const seg = segs[segs.length - 2] || segs[0];
+      let t0 = Date.now();
+      const sd = await fetch(seg, { headers: { "User-Agent": UA } });
+      const bd = (await sd.arrayBuffer()).byteLength;
+      rep.push(`шматочок напряму: ${sd.status} ${bd} байт за ${Date.now() - t0} мс`);
+      t0 = Date.now();
+      const su = await viaUS(env, seg);
+      const bu = (await su.arrayBuffer()).byteLength;
+      rep.push(`шматочок через США: ${su.status} ${bu} байт за ${Date.now() - t0} мс`);
+      return new Response(rep.join("\n") + "\n", { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
     }
-
     if (url.pathname === "/status") {
       if (url.searchParams.get("key") !== STATUS_KEY) return new Response("Forbidden\n", { status: 403 });
       return new Response(await status(env, url.searchParams.get("run") === "1"), {
