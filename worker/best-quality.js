@@ -178,12 +178,10 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "") {
     let us = false;
     let m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
     if ((m.status === 403 || m.status === 451) && env.US) {
-      // канал лише для США: список шматочків — зі сталої американської сесії, відео — через /us/seg
-      const r = await usStub(env).fetch(`https://us/media?u=${encodeURIComponent(src)}&h=${maxH}`);
-      if (!r.ok) return new Response("upstream " + r.status + "\n", { status: 502 });
-      let txt = await r.text();
-      if (origin) txt = txt.split("\n").map((l) => (l && !l.startsWith("#") ? `${origin}/us/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
-      return new Response(txt, { headers: M3U });
+      // канал лише для США: беремо його через сервер у США. Щоразу свіжа сесія — так плеєр LG
+      // тримається найкраще (зі сталою сесією і виправленим лічильником міток LG зависав)
+      m = await viaUS(env, src);
+      us = true;
     }
     const base = m.headers.get("x-final-url") || m.url || src;
     const text = await m.text();
