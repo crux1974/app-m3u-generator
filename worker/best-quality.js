@@ -347,6 +347,30 @@ export default {
       });
     }
     if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
+    // NZTV Live одразу в 720p для LG: /nztv.m3u8
+    // Адреса потоку прив'язана до IP глядача, тому передаємо його IP, а сам okcdn.ru звідси не чіпаємо.
+    if (url.pathname === "/nztv.m3u8") {
+      const page = "http://kinowalk.hopto.org/nztv_live";
+      try {
+        const r = await fetch(page, {
+          headers: {
+            "User-Agent": request.headers.get("User-Agent") || UA,
+            "X-Forwarded-For": request.headers.get("CF-Connecting-IP") || "",
+          },
+          redirect: "manual",
+        });
+        const m = (r.headers.get("location") || "").match(/^(https:\/\/[^\/]+\.okcdn\.ru\/hls\/(\d+)\.m3u8\/.*\/)video\.m3u8/);
+        if (!m) return Response.redirect(page + "?.m3u8", 302);
+        return new Response(
+          "#EXTM3U\n#EXT-X-VERSION:3\n" +
+          "#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=2600000,RESOLUTION=1280x720,FRAME-RATE=30\n" +
+          `${m[1]}${m[2]}_high/index.m3u8\n`,
+          { headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store", "access-control-allow-origin": "*" } },
+        );
+      } catch (e) {
+        return Response.redirect(page + "?.m3u8", 302);
+      }
+    }
     if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
       const src = url.searchParams.get("u");
       if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
