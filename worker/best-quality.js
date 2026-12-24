@@ -347,28 +347,34 @@ export default {
       });
     }
     if (url.pathname === "/rock.m3u8" || url.pathname.startsWith("/rock/")) return rock(request, env, url);
-    // NZTV Live одразу в 720p для LG: /nztv.m3u8
-    // Адреса потоку прив'язана до IP глядача, тому передаємо його IP, а сам okcdn.ru звідси не чіпаємо.
+    // NZTV Live одразу в найвищій якості для LG: /nztv.m3u8
+    // Перевіряємо, що потік справді віддається; якщо ні — перекидаємо на звичайне посилання.
+    // Адреса потоку прив'язана до глядача, тому передаємо його IP та User-Agent.
     if (url.pathname === "/nztv.m3u8") {
       const page = "http://kinowalk.hopto.org/nztv_live";
+      const ua = request.headers.get("User-Agent") || UA;
+      const back = (why) => {
+        console.log("nztv fallback: " + why);
+        return new Response(null, { status: 302, headers: { location: page + "?.m3u8", "cache-control": "no-store", "x-nztv": why } });
+      };
+      const get = (u, extra = {}) => fetch(u, {
+        headers: { "User-Agent": ua, ...extra }, redirect: "manual", signal: AbortSignal.timeout(5000),
+      });
       try {
-        const r = await fetch(page, {
-          headers: {
-            "User-Agent": request.headers.get("User-Agent") || UA,
-            "X-Forwarded-For": request.headers.get("CF-Connecting-IP") || "",
-          },
-          redirect: "manual",
+        const r = await get(page, { "X-Forwarded-For": request.headers.get("CF-Connecting-IP") || "" });
+        const loc = r.headers.get("location") || "";
+        if (!/^https:\/\/[^\/]+\.okcdn\.ru\/hls\//.test(loc)) return back("source " + r.status);
+        const m = await get(loc);
+        if (!m.ok) return back("master " + m.status);
+        const best = bestQuality(await m.text(), loc);
+        if (!best) return back("no variants");
+        const v = await get(best.split("\n").filter((l) => l && !l.startsWith("#")).pop());
+        if (!v.ok || !(await v.text()).includes("#EXTINF")) return back("variant " + v.status);
+        return new Response(best, {
+          headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store", "access-control-allow-origin": "*", "x-nztv": "best" },
         });
-        const m = (r.headers.get("location") || "").match(/^(https:\/\/[^\/]+\.okcdn\.ru\/hls\/(\d+)\.m3u8\/.*\/)video\.m3u8/);
-        if (!m) return Response.redirect(page + "?.m3u8", 302);
-        return new Response(
-          "#EXTM3U\n#EXT-X-VERSION:3\n" +
-          "#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=2600000,RESOLUTION=1280x720,FRAME-RATE=30\n" +
-          `${m[1]}${m[2]}_high/index.m3u8\n`,
-          { headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store", "access-control-allow-origin": "*" } },
-        );
       } catch (e) {
-        return Response.redirect(page + "?.m3u8", 302);
+        return back("error " + (e && e.name));
       }
     }
     if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
