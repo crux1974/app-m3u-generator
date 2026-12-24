@@ -173,11 +173,11 @@ async function viaUS(env, target) {
   return usStub(env).fetch("https://us/fetch?u=" + encodeURIComponent(target));
 }
 
-async function liveMedia(src, maxH = 0, env = {}, origin = "") {
+async function liveMedia(src, maxH = 0, env = {}, origin = "", forceUS = false) {
   try {
     let us = false;
     let m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
-    if ((m.status === 403 || m.status === 451) && env.US) {
+    if ((forceUS || m.status === 403 || m.status === 451) && env.US) {
       // канал лише для США: беремо його через сервер у США. Щоразу свіжа сесія — так плеєр LG
       // тримається найкраще (зі сталою сесією і виправленим лічильником міток LG зависав)
       m = await viaUS(env, src);
@@ -193,6 +193,10 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "") {
     let out = absolutize(await v.text(), v.headers.get("x-final-url") || v.url || vurl);
     if (us && origin) {
       out = out.split("\n").map((l) => (l && !l.startsWith("#") ? `${origin}/us/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
+      try {
+        const d = await usStub(env).fetch("https://us/ds?k=" + encodeURIComponent(src + "|" + maxH), { method: "POST", body: out });
+        if (d.ok) out = await d.text();
+      } catch (e) { /* лишаємо список як є */ }
     }
     return new Response(out, { headers: M3U });
   } catch (e) {
@@ -223,6 +227,52 @@ function fixDiscSeq(text, st) {
   return lines.map((l) => (l.startsWith("#EXT-X-DISCONTINUITY-SEQUENCE:") ? `#EXT-X-DISCONTINUITY-SEQUENCE:${base + st.gone}` : l)).join("\n");
 }
 
+// Кожна сесія Samsung оновлюється трохи по-своєму, тож список то забігає вперед, то відступає,
+// і LG пропускає шматки (пауза на кілька секунд). Тут список рухається лише вперед і рівно
+// по одному шматку, із запасом 1–3 шматки від краю.
+function steady(text, st, now = Date.now()) {
+  if (!text.includes("#EXTINF") || /#EXT-X-(ENDLIST|MAP)/.test(text)) return text;
+  const first = parseInt((text.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/) || [])[1] || "0", 10);
+  const head = [], segs = [];
+  let tags = [], key = "";
+  for (const l of text.split("\n")) {
+    if (!l) continue;
+    if (/^#(EXTM3U|EXT-X-(VERSION|TARGETDURATION|MEDIA-SEQUENCE|DISCONTINUITY-SEQUENCE|INDEPENDENT-SEGMENTS))/.test(l)) head.push(l);
+    else if (l.startsWith("#EXT-X-KEY")) key = l;
+    else if (l.startsWith("#")) tags.push(l);
+    else { segs.push({ b: [...tags, l].join("\n"), key }); tags = []; }
+  }
+  if (!first || segs.length < 6) return text;
+  const last = first + segs.length - 1;
+  let s = st.steady;
+  if (!s || now - s.seen > 30000 || last < s.out - 20 || first > s.out + 1) s = st.steady = { map: new Map(), up: 0, out: last - 2, t: now };
+  s.seen = now;
+  segs.forEach((b, i) => { if (!s.map.has(first + i)) s.map.set(first + i, b); });
+  s.up = Math.max(s.up, last);
+  const dur = 1000 * (parseFloat((segs[segs.length - 1].b.match(/#EXTINF:([\d.]+)/) || [])[1]) || 6);
+  const step = s.up - s.out > 3 ? dur * 0.75 : dur;
+  if (s.out < s.up && now - s.t >= step - 300) { s.out++; s.t = now - s.t < step + 1500 ? s.t + step : now; }
+  for (const k of s.map.keys()) if (k < s.out - 15) s.map.delete(k);
+  let from = s.out;
+  while (from > s.out - 9 && s.map.has(from - 1)) from--;
+  const out = head.map((l) => (l.startsWith("#EXT-X-MEDIA-SEQUENCE:") ? "#EXT-X-MEDIA-SEQUENCE:" + from : l));
+  let cur = "";
+  for (let k = from; k <= s.out; k++) {
+    const g = s.map.get(k);
+    if (g.key !== cur && (cur || !g.key.includes("METHOD=NONE"))) out.push(g.key || "#EXT-X-KEY:METHOD=NONE");
+    if (g.key !== cur) cur = g.key.includes("METHOD=NONE") ? "" : g.key;
+    out.push(g.b);
+  }
+  return out.join("\n") + "\n";
+}
+
+// Шматок відео через США; якщо за 1,5 с відповіді немає — паралельно просимо ще раз.
+async function fastSeg(env, u) {
+  const a = viaUS(env, u);
+  const first = await Promise.race([a.catch(() => null), new Promise((r) => setTimeout(r, 1500, null))]);
+  return first && first.ok ? first : Promise.any([a.then((r) => (r.ok ? r : Promise.reject(r))), viaUS(env, u)]);
+}
+
 // Durable Object у США: робить запит від імені американської адреси Cloudflare
 export class UsFetch {
   constructor(state, env) {
@@ -230,6 +280,12 @@ export class UsFetch {
   }
   async fetch(request) {
     const q = new URL(request.url);
+    if (q.pathname === "/ds") {
+      this.ds = this.ds || new Map();
+      const k = q.searchParams.get("k") || "", st = this.ds.get(k) || {};
+      this.ds.set(k, st);
+      return new Response(fixDiscSeq(steady(await request.text(), st), st), { headers: M3U });
+    }
     if (q.pathname === "/media") return this.media(q.searchParams.get("u"), parseInt(q.searchParams.get("h") || "0", 10) || 0);
     const u = q.searchParams.get("u");
     if (!u) return new Response("bad\n", { status: 400 });
@@ -400,7 +456,7 @@ export default {
     if (url.pathname === "/us/seg" && env.US) {
       const su = url.searchParams.get("u");
       if (!su || !allowed(su)) return new Response("Bad or not allowed URL\n", { status: 400 });
-      const r = await viaUS(env, su);
+      const r = await fastSeg(env, su);
       const h = { "content-type": "video/mp2t", "access-control-allow-origin": "*", "cache-control": "no-store" };
       const len = r.headers.get("content-length");
       if (len) h["content-length"] = len;
@@ -446,7 +502,7 @@ export default {
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
 
     const maxH = Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0);
-    if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin);
+    if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1");
 
     let resp;
     try {
