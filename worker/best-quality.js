@@ -173,7 +173,10 @@ async function viaUS(env, target) {
   return usStub(env).fetch("https://us/fetch?u=" + encodeURIComponent(target));
 }
 
-async function liveMedia(src, maxH = 0, env = {}, origin = "", forceUS = false) {
+// країни, де шматочки Samsung напряму не грають — їм шматочки йдуть через воркер
+const RELAY_COUNTRIES = ["UA"];
+
+async function liveMedia(src, maxH = 0, env = {}, origin = "", forceUS = false, relay = false) {
   try {
     let us = false;
     let m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
@@ -197,6 +200,10 @@ async function liveMedia(src, maxH = 0, env = {}, origin = "", forceUS = false) 
         const d = await usStub(env).fetch("https://us/ds?k=" + encodeURIComponent(src + "|" + maxH), { method: "POST", body: out });
         if (d.ok) out = await d.text();
       } catch (e) { /* лишаємо список як є */ }
+    } else if (relay && origin) {
+      // глядач у країні, звідки сервери Samsung шматочки не віддають (напр., Україна) —
+      // шматочки йдуть через воркер (у Європі)
+      out = out.split("\n").map((l) => (l && !l.startsWith("#") ? `${origin}/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
     }
     return new Response(out, { headers: M3U });
   } catch (e) {
@@ -407,6 +414,15 @@ export default {
       return new Response(out, { headers: { "content-type": "audio/x-mpegurl; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
     }
 
+    if (url.pathname === "/seg") {
+      const u = url.searchParams.get("u");
+      if (!u || !allowed(u)) return new Response("Bad or not allowed URL\n", { status: 400 });
+      const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow" });
+      const h = { "content-type": "video/mp2t", "access-control-allow-origin": "*", "cache-control": "no-store" };
+      const len = r.headers.get("content-length");
+      if (len) h["content-length"] = len;
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (url.pathname === "/us/seg" && env.US) {
       const su = url.searchParams.get("u");
       if (!su || !allowed(su)) return new Response("Bad or not allowed URL\n", { status: 400 });
@@ -456,7 +472,8 @@ export default {
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
 
     const maxH = Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0);
-    if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1");
+    if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1",
+      url.searchParams.get("relay") === "1" || RELAY_COUNTRIES.includes((request.cf && request.cf.country) || ""));
 
     let resp;
     try {
