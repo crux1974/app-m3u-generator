@@ -348,7 +348,7 @@ export default {
     ctx.waitUntil(dispatchWorkflows(env, event.scheduledTime));
   },
 
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // Короткі адреси для роутера: curl -sL best.vital-shevchuk.workers.dev/r | sh
     const SHORT = {
@@ -492,6 +492,12 @@ export default {
     if (!out) {
       // Не master-плейлист: віддаємо як є, але з абсолютними шляхами
       let pl = absolutize(text, finalUrl);
+      if (url.searchParams.get("relay") === "1" && ctx) {
+        // наперед кладемо найновіші шматочки в кеш Cloudflare — плеєр отримає їх миттєво
+        const last = pl.split("\n").filter((l) => l && !l.startsWith("#")).slice(-4);
+        ctx.waitUntil(Promise.all(last.map((u) => fetch(u, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow",
+          cf: { cacheTtl: 60, cacheEverything: true } }).then((r) => r.arrayBuffer()).catch(() => 0))));
+      }
       if (url.searchParams.get("relay") === "1") {
         // шматочки через воркер (Cloudflare ближче й швидше за слабкий сервер каналу)
         pl = pl.split("\n").map((l) => (l && !l.startsWith("#") ? `${url.origin}/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
