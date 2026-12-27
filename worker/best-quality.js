@@ -239,6 +239,63 @@ function fixDiscSeq(text, st) {
 export class UsFetch {
   constructor(state, env) {
     this.sessions = new Map(); // src|h -> { vurl, ts }
+    this.st = new Map();       // src|h -> сталий список (див. stable)
+  }
+
+  // Сталий список для LG: кожна сесія Samsung нумерує шматки по-своєму, тож плеєр, який щоразу
+  // отримує нову сесію, губиться. Тут шматки впізнаються за вмістом (шлях після /seg/), мають
+  // власні наскрізні номери, а межі кліпів — правильний DISCONTINUITY-SEQUENCE. Звичайний
+  // «живий» плейлист, як у Pluto, з яким LG справляється.
+  async stable(src, maxH, origin) {
+    const k = src + "|" + maxH;
+    let st = this.st.get(k);
+    if (!st) { st = { segs: [], seq: 0, disc: 0, ts: 0, out: "", target: 7 }; this.st.set(k, st); }
+    if (Date.now() - st.ts > 1500 || !st.out) {
+      try {
+        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+        const mt = await m.text();
+        const best = mt.includes("#EXT-X-STREAM-INF") ? bestQuality(mt, m.url || src, maxH) : null;
+        const vurl = best ? best.split("\n").filter((l) => l && !l.startsWith("#")).pop() : (m.url || src);
+        const v = await fetch(vurl, { headers: { "User-Agent": UA } });
+        const vt = absolutize(await v.text(), v.url || vurl);
+        const items = []; let dur = 6, disc = false;
+        for (const l of vt.split("\n")) {
+          if (l.startsWith("#EXTINF:")) dur = parseFloat(l.slice(8)) || 6;
+          else if (l.startsWith("#EXT-X-DISCONTINUITY") && !l.startsWith("#EXT-X-DISCONTINUITY-SEQUENCE")) disc = true;
+          else if (l.startsWith("#EXT-X-TARGETDURATION:")) st.target = parseInt(l.slice(22), 10) || st.target;
+          else if (l && !l.startsWith("#")) {
+            const p = new URL(l).pathname;
+            const key = (p.includes("/seg/") ? p.split("/seg/")[1] : p).replace(/_\d+kbps/g, "");
+            items.push({ key, url: l, dur, disc }); disc = false;
+          }
+        }
+        if (items.length) {
+          const known = new Set(st.segs.map((x) => x.key));
+          const lastKey = st.segs.length ? st.segs[st.segs.length - 1].key : null;
+          let add;
+          if (!lastKey) add = items;
+          else {
+            const i = items.findIndex((x) => x.key === lastKey);
+            add = i >= 0 ? items.slice(i + 1) : items.slice(-2).map((x, j) => (j === 0 ? { ...x, disc: true } : x));
+          }
+          add = add.filter((x) => !known.has(x.key));
+          st.segs.push(...add);
+          // тег DISCONTINUITY стоїть перед шматком; коли такий шматок стає першим, його тег зникає
+          // зі списку — тоді лічильник DISCONTINUITY-SEQUENCE +1 (так вимагає стандарт)
+          while (st.segs.length > 10) { st.segs.shift(); st.seq++; if (st.segs[0].disc) st.disc++; }
+        }
+        st.ts = Date.now();
+        const out = ["#EXTM3U", "#EXT-X-VERSION:3", `#EXT-X-TARGETDURATION:${st.target}`, `#EXT-X-MEDIA-SEQUENCE:${st.seq}`, `#EXT-X-DISCONTINUITY-SEQUENCE:${st.disc}`];
+        st.segs.forEach((x, i) => {
+          if (x.disc && i > 0) out.push("#EXT-X-DISCONTINUITY");
+          out.push(`#EXTINF:${x.dur.toFixed(3)},`, origin ? `${origin}/us/seg?u=${encodeURIComponent(x.url)}&f=.ts` : x.url);
+        });
+        st.out = out.join("\n") + "\n";
+      } catch (e) {
+        if (!st.out) return new Response("upstream error\n", { status: 502 });
+      }
+    }
+    return new Response(st.out, { headers: M3U });
   }
   async fetch(request) {
     const q = new URL(request.url);
@@ -248,6 +305,7 @@ export class UsFetch {
       this.ds.set(k, st);
       return new Response(fixDiscSeq(await request.text(), st), { headers: M3U });
     }
+    if (q.pathname === "/stable") return this.stable(q.searchParams.get("u"), parseInt(q.searchParams.get("h") || "0", 10) || 0, q.searchParams.get("o") || "");
     if (q.pathname === "/media") return this.media(q.searchParams.get("u"), parseInt(q.searchParams.get("h") || "0", 10) || 0);
     const u = q.searchParams.get("u");
     if (!u) return new Response("bad\n", { status: 400 });
@@ -474,6 +532,10 @@ export default {
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
 
     const maxH = Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0);
+    if (isSamsung(src) && url.searchParams.get("st") === "1" && env.US) {
+      // сталий список для LG (через сервер у США)
+      return usStub(env).fetch(`https://us/stable?u=${encodeURIComponent(src)}&h=${maxH}&o=${encodeURIComponent(url.origin)}`);
+    }
     if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1",
       url.searchParams.get("relay") === "1" || RELAY_COUNTRIES.includes((request.cf && request.cf.country) || ""));
 
