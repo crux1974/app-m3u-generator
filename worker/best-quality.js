@@ -17,6 +17,7 @@ const ALLOWED = [
   "tubi.io", "adrise.io", "samsung.com", "amagi.tv", "wurl.com", "wurl.tv",
   // рок/метал-канали з репозиторію Rock
   "cloudfront.net", "stingray.com", "broadcasting.ro", "nasatv.com.mk", "vantagetv.ee", "cdni.live",
+  "amg-rockefellas.com",
 ];
 
 function allowed(url) {
@@ -417,7 +418,8 @@ export default {
     if (url.pathname === "/seg") {
       const u = url.searchParams.get("u");
       if (!u || !allowed(u)) return new Response("Bad or not allowed URL\n", { status: 400 });
-      const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow" });
+      // шматочки не змінюються — кешуємо на хвилину, щоб кілька глядачів не тягнули їх з джерела щоразу
+      const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "follow", cf: { cacheTtl: 60, cacheEverything: true } });
       const h = { "content-type": "video/mp2t", "access-control-allow-origin": "*", "cache-control": "no-store" };
       const len = r.headers.get("content-length");
       if (len) h["content-length"] = len;
@@ -489,7 +491,12 @@ export default {
 
     if (!out) {
       // Не master-плейлист: віддаємо як є, але з абсолютними шляхами
-      return new Response(absolutize(text, finalUrl), {
+      let pl = absolutize(text, finalUrl);
+      if (url.searchParams.get("relay") === "1") {
+        // шматочки через воркер (Cloudflare ближче й швидше за слабкий сервер каналу)
+        pl = pl.split("\n").map((l) => (l && !l.startsWith("#") ? `${url.origin}/seg?u=${encodeURIComponent(l)}&f=.ts` : l)).join("\n");
+      }
+      return new Response(pl, {
         headers: { "content-type": "application/vnd.apple.mpegurl", "cache-control": "no-store" },
       });
     }
