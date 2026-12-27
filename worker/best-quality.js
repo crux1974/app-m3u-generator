@@ -453,6 +453,15 @@ export default {
         return back("error " + (e && e.name));
       }
     }
+    if (url.pathname === "/nm.m3u8") {
+      // NM Television (Catcast): потік тепер вимагає свіжий token — беремо його з API Catcast
+      try {
+        const j = await (await fetch("https://api.catcast.tv/api/channels/40650/getcurrentprogram", { headers: { "User-Agent": "Mozilla/5.0" } })).json();
+        const loc = j && j.data && j.data.is_online && j.data.full_url;
+        if (loc) return new Response(null, { status: 302, headers: { location: loc, "cache-control": "no-store" } });
+      } catch (e) { /* нижче */ }
+      return new Response("NM Television offline\n", { status: 503 });
+    }
     if (url.pathname === "/live.m3u8" || url.pathname === "/live") {
       const src = url.searchParams.get("u");
       if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
