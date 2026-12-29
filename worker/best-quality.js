@@ -17,7 +17,7 @@ const ALLOWED = [
   "tubi.io", "adrise.io", "samsung.com", "amagi.tv", "wurl.com", "wurl.tv",
   // рок/метал-канали з репозиторію Rock
   "cloudfront.net", "stingray.com", "broadcasting.ro", "nasatv.com.mk", "vantagetv.ee", "cdni.live",
-  "amg-rockefellas.com", "samsungtv.plus", "amazonaws.com",
+  "amg-rockefellas.com", "samsungtv.plus", "amazonaws.com", "msvdn.net",
 ];
 
 function allowed(url) {
@@ -176,15 +176,22 @@ async function viaUS(env, target) {
 
 // jmp2.uk лише перенаправляє на справжню адресу каналу Samsung, але з Cloudflare відповідає по 5–20 с.
 // Адреса перенаправлення для каналу стала — тримаємо її в пам'яті 6 год.
-async function resolveJmp(u) {
+async function resolveJmp(u, env) {
   if (!/^https?:\/\/jmp2\.uk\//.test(u)) return u;
   const memo = globalThis.__jr || (globalThis.__jr = new Map());
   const hit = memo.get(u);
   if (hit && Date.now() - hit.t < 6 * 3600e3) return hit.l;
+  // пам'ять воркера живе недовго — тому ще й KV (доба)
+  if (env && env.ROCK) try { const k = await env.ROCK.get("jr:" + u); if (k) { memo.set(u, { t: Date.now(), l: k }); return k; } } catch (e) { /* далі */ }
   try {
-    const r = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(10000) });
+    const r = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(6000) });
     const l = r.headers.get("location");
-    if (l && /^https:\/\//.test(l)) { if (memo.size > 500) memo.clear(); memo.set(u, { t: Date.now(), l }); return l; }
+    if (l && /^https:\/\//.test(l)) {
+      if (memo.size > 500) memo.clear();
+      memo.set(u, { t: Date.now(), l });
+      if (env && env.ROCK) try { await env.ROCK.put("jr:" + u, l, { expirationTtl: 86400 }); } catch (e) { /* не страшно */ }
+      return l;
+    }
   } catch (e) { /* нижче */ }
   return hit ? hit.l : u;
 }
@@ -572,7 +579,7 @@ export default {
     if (isSamsung(src) && url.searchParams.get("st") !== "0" && env.US) {
       // сталий список (тепер для всіх каналів Samsung; st=0 — старий спосіб): сервер у США тримає
       // його готовим і оновлює у фоні, тож плеєр отримує плейлист миттєво
-      return usStub(env).fetch(`https://us/stable?u=${encodeURIComponent(await resolveJmp(src))}&h=${maxH}&o=${encodeURIComponent(url.origin)}`);
+      return usStub(env).fetch(`https://us/stable?u=${encodeURIComponent(await resolveJmp(src, env))}&h=${maxH}&o=${encodeURIComponent(url.origin)}`);
     }
     if (isSamsung(src)) {
       // LG питає плейлист щосекунди, а кожна нова сесія Samsung — це 1–18 с. Тому відповідь
@@ -581,7 +588,7 @@ export default {
       const memo = globalThis.__pc || (globalThis.__pc = new Map());
       let hit = memo.get(key);
       if (!hit || Date.now() - hit.t > 3000) {
-        hit = { t: Date.now(), p: liveMedia(await resolveJmp(src), maxH, env, url.origin, url.searchParams.get("us") === "1",
+        hit = { t: Date.now(), p: liveMedia(await resolveJmp(src, env), maxH, env, url.origin, url.searchParams.get("us") === "1",
           url.searchParams.get("relay") === "1" || RELAY_COUNTRIES.includes((request.cf && request.cf.country) || ""))
           .then(async (r) => ({ s: r.status, b: await r.text() })) };
         if (memo.size > 300) memo.clear();
