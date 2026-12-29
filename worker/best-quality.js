@@ -17,7 +17,7 @@ const ALLOWED = [
   "tubi.io", "adrise.io", "samsung.com", "amagi.tv", "wurl.com", "wurl.tv",
   // рок/метал-канали з репозиторію Rock
   "cloudfront.net", "stingray.com", "broadcasting.ro", "nasatv.com.mk", "vantagetv.ee", "cdni.live",
-  "amg-rockefellas.com",
+  "amg-rockefellas.com", "samsungtv.plus", "amazonaws.com",
 ];
 
 function allowed(url) {
@@ -174,6 +174,21 @@ async function viaUS(env, target) {
   return usStub(env).fetch("https://us/fetch?u=" + encodeURIComponent(target));
 }
 
+// jmp2.uk лише перенаправляє на справжню адресу каналу Samsung, але з Cloudflare відповідає по 5–20 с.
+// Адреса перенаправлення для каналу стала — тримаємо її в пам'яті 6 год.
+async function resolveJmp(u) {
+  if (!/^https?:\/\/jmp2\.uk\//.test(u)) return u;
+  const memo = globalThis.__jr || (globalThis.__jr = new Map());
+  const hit = memo.get(u);
+  if (hit && Date.now() - hit.t < 6 * 3600e3) return hit.l;
+  try {
+    const r = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(10000) });
+    const l = r.headers.get("location");
+    if (l && /^https:\/\//.test(l)) { if (memo.size > 500) memo.clear(); memo.set(u, { t: Date.now(), l }); return l; }
+  } catch (e) { /* нижче */ }
+  return hit ? hit.l : u;
+}
+
 // країни, де шматочки Samsung напряму не грають — їм шматочки йдуть через воркер
 const RELAY_COUNTRIES = ["UA"];
 
@@ -246,9 +261,14 @@ export class UsFetch {
   // отримує нову сесію, губиться. Тут шматки впізнаються за вмістом (шлях після /seg/), мають
   // власні наскрізні номери, а межі кліпів — правильний DISCONTINUITY-SEQUENCE. Звичайний
   // «живий» плейлист, як у Pluto, з яким LG справляється.
-  async stable(src, maxH, origin) {
+  async stable(src, maxH, origin, bg = false) {
     const k = src + "|" + maxH;
     let st = this.st.get(k);
+    // є готовий список — віддаємо одразу, а оновлюємо у фоні
+    if (!bg && st && st.out && !st.p && Date.now() - st.ts > 3000) {
+      this.stable(src, maxH, origin, true).catch(() => 0);
+      return new Response(st.out, { headers: M3U });
+    }
     if (!st) { st = { segs: [], seq: 0, disc: 0, ts: 0, out: "", target: 7 }; this.st.set(k, st); }
     if (Date.now() - st.ts > 3000 || !st.out) {
       // LG питає щосекунди: поки одне оновлення триває, інші запити не запускають нових сесій
@@ -261,11 +281,11 @@ export class UsFetch {
       let done;
       st.p = new Promise((r) => (done = r));
       try {
-        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(8000) });
+        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(15000) });
         const mt = await m.text();
         const best = mt.includes("#EXT-X-STREAM-INF") ? bestQuality(mt, m.url || src, maxH) : null;
         const vurl = best ? best.split("\n").filter((l) => l && !l.startsWith("#")).pop() : (m.url || src);
-        const v = await fetch(vurl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000) });
+        const v = await fetch(vurl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
         const vt = absolutize(await v.text(), v.url || vurl);
         const items = []; let dur = 6, disc = false;
         for (const l of vt.split("\n")) {
@@ -549,9 +569,10 @@ export default {
     if (!src || !allowed(src)) return new Response("Bad or not allowed URL\n", { status: 400 });
 
     const maxH = Math.max(0, parseInt(url.searchParams.get("h") || "0", 10) || 0);
-    if (isSamsung(src) && url.searchParams.get("st") === "1" && env.US) {
-      // сталий список для LG (через сервер у США)
-      return usStub(env).fetch(`https://us/stable?u=${encodeURIComponent(src)}&h=${maxH}&o=${encodeURIComponent(url.origin)}`);
+    if (isSamsung(src) && url.searchParams.get("st") !== "0" && env.US) {
+      // сталий список (тепер для всіх каналів Samsung; st=0 — старий спосіб): сервер у США тримає
+      // його готовим і оновлює у фоні, тож плеєр отримує плейлист миттєво
+      return usStub(env).fetch(`https://us/stable?u=${encodeURIComponent(await resolveJmp(src))}&h=${maxH}&o=${encodeURIComponent(url.origin)}`);
     }
     if (isSamsung(src)) {
       // LG питає плейлист щосекунди, а кожна нова сесія Samsung — це 1–18 с. Тому відповідь
@@ -560,7 +581,7 @@ export default {
       const memo = globalThis.__pc || (globalThis.__pc = new Map());
       let hit = memo.get(key);
       if (!hit || Date.now() - hit.t > 3000) {
-        hit = { t: Date.now(), p: liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1",
+        hit = { t: Date.now(), p: liveMedia(await resolveJmp(src), maxH, env, url.origin, url.searchParams.get("us") === "1",
           url.searchParams.get("relay") === "1" || RELAY_COUNTRIES.includes((request.cf && request.cf.country) || ""))
           .then(async (r) => ({ s: r.status, b: await r.text() })) };
         if (memo.size > 300) memo.clear();
