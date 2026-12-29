@@ -250,13 +250,22 @@ export class UsFetch {
     const k = src + "|" + maxH;
     let st = this.st.get(k);
     if (!st) { st = { segs: [], seq: 0, disc: 0, ts: 0, out: "", target: 7 }; this.st.set(k, st); }
-    if (Date.now() - st.ts > 1500 || !st.out) {
+    if (Date.now() - st.ts > 3000 || !st.out) {
+      // LG питає щосекунди: поки одне оновлення триває, інші запити не запускають нових сесій
+      // Samsung (раніше вони накопичувались, і плейлист віддавався по 10–40 с)
+      if (st.p) {
+        if (st.out) return new Response(st.out, { headers: M3U });
+        await st.p;
+        return st.out ? new Response(st.out, { headers: M3U }) : new Response("upstream error\n", { status: 502 });
+      }
+      let done;
+      st.p = new Promise((r) => (done = r));
       try {
-        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+        const m = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(8000) });
         const mt = await m.text();
         const best = mt.includes("#EXT-X-STREAM-INF") ? bestQuality(mt, m.url || src, maxH) : null;
         const vurl = best ? best.split("\n").filter((l) => l && !l.startsWith("#")).pop() : (m.url || src);
-        const v = await fetch(vurl, { headers: { "User-Agent": UA } });
+        const v = await fetch(vurl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000) });
         const vt = absolutize(await v.text(), v.url || vurl);
         const items = []; let dur = 6, disc = false;
         for (const l of vt.split("\n")) {
@@ -291,9 +300,8 @@ export class UsFetch {
           out.push(`#EXTINF:${x.dur.toFixed(3)},`, origin ? `${origin}/us/seg?u=${encodeURIComponent(x.url)}&f=.ts` : x.url);
         });
         st.out = out.join("\n") + "\n";
-      } catch (e) {
-        if (!st.out) return new Response("upstream error\n", { status: 502 });
-      }
+      } catch (e) { /* лишаємо попередній список */ } finally { st.p = null; done(); }
+      if (!st.out) return new Response("upstream error\n", { status: 502 });
     }
     return new Response(st.out, { headers: M3U });
   }
