@@ -553,8 +553,23 @@ export default {
       // сталий список для LG (через сервер у США)
       return usStub(env).fetch(`https://us/stable?u=${encodeURIComponent(src)}&h=${maxH}&o=${encodeURIComponent(url.origin)}`);
     }
-    if (isSamsung(src)) return liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1",
-      url.searchParams.get("relay") === "1" || RELAY_COUNTRIES.includes((request.cf && request.cf.country) || ""));
+    if (isSamsung(src)) {
+      // LG питає плейлист щосекунди, а кожна нова сесія Samsung — це 1–18 с. Тому відповідь
+      // тримаємо в пам'яті 3 с, і одночасні запити чекають одну й ту саму відповідь
+      const key = url.href + "|" + ((request.cf && request.cf.country) || "");
+      const memo = globalThis.__pc || (globalThis.__pc = new Map());
+      let hit = memo.get(key);
+      if (!hit || Date.now() - hit.t > 3000) {
+        hit = { t: Date.now(), p: liveMedia(src, maxH, env, url.origin, url.searchParams.get("us") === "1",
+          url.searchParams.get("relay") === "1" || RELAY_COUNTRIES.includes((request.cf && request.cf.country) || ""))
+          .then(async (r) => ({ s: r.status, b: await r.text() })) };
+        if (memo.size > 300) memo.clear();
+        memo.set(key, hit);
+      }
+      const res = await hit.p;
+      if (res.s !== 200 && memo.get(key) === hit) memo.delete(key);
+      return new Response(res.b, { status: res.s, headers: M3U });
+    }
 
     let resp;
     try {
