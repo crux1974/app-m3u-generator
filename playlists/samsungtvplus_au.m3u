@@ -43,8 +43,6 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU2600001OV&f=.m3u8
 #EXTINF:-1 channel-id="AU1800009LD" tvg-id="AU1800009LD" tvg-chno="1270" tvg-name="Bring It!" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU1800009LD_20260812T040557SQUARE.png" group-title="Reality",Bring It!
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU1800009LD&f=.m3u8
-#EXTINF:-1 channel-id="AU1800003XQ" tvg-id="AU1800003XQ" tvg-chno="1664" tvg-name="Car City Adventures" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU1800003XQ_20260812T040625SQUARE.png" group-title="Kids",Car City Adventures
-https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU1800003XQ&f=.m3u8
 #EXTINF:-1 channel-id="AU3400004EN" tvg-id="AU3400004EN" tvg-chno="1126" tvg-name="CarWow" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU3400004EN_20261026T044000SQUARE.png" group-title="Entertainment",CarWow
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU3400004EN&f=.m3u8
 #EXTINF:-1 channel-id="AU4000013MH" tvg-id="AU4000013MH" tvg-chno="1273" tvg-name="Challenge Accepted" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU4000013MH_20260812T040632SQUARE.png" group-title="Reality",Challenge Accepted
@@ -53,9 +51,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU40
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU2100026M9&f=.m3u8
 #EXTINF:-1 channel-id="AUBA3900021BP" tvg-id="AUBA3900021BP" tvg-chno="1278" tvg-name="Choppertown" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA3900021BP_20260812T042851SQUARE.png" group-title="Reality",Choppertown
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBA3900021BP&f=.m3u8
-#EXTINF:-1 channel-id="AUBC18000085I" tvg-id="AUBC18000085I" tvg-chno="1000" tvg-name="Christmas Movies" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBC18000085I_20261117T051631SQUARE.png" group-title="Movies",Christmas Movies
-https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBC18000085I&f=.m3u8
-#EXTINF:-1 channel-id="AU3900001N3" tvg-id="AU3900001N3" tvg-chno="1916" tvg-name="Christmas Vibes" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/AU3900001N3_20261201T051929.png" group-title="Travel",Christmas Vibes
+#EXTINF:-1 channel-id="AU3900001N3" tvg-id="AU3900001N3" tvg-chno="1916" tvg-name="Christmas Vibes" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/AU3900001N3_20261201T051929.png" group-title="Entertainment",Christmas Vibes
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU3900001N3&f=.m3u8
 #EXTINF:-1 channel-id="AU17000066M" tvg-id="AU17000066M" tvg-chno="1700" tvg-name="CJ ENM K-Food & Travel" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU17000066M_20260915T040547SQUARE.png" group-title="International",CJ ENM K-Food & Travel
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU17000066M&f=.m3u8
@@ -227,6 +223,8 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU14
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU2800001BT&f=.m3u8
 #EXTINF:-1 channel-id="AUBC1800004N7" tvg-id="AUBC1800004N7" tvg-chno="1006" tvg-name="Movie Hub" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBC1800004N7_20261026T044009SQUARE.png" group-title="Movies",Movie Hub
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBC1800004N7&f=.m3u8
+#EXTINF:-1 channel-id="AUBC18000085I" tvg-id="AUBC18000085I" tvg-chno="1000" tvg-name="Movie Hub 2" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBC18000085I_20261117T051631SQUARE.png" group-title="Movies",Movie Hub 2
+https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBC18000085I&f=.m3u8
 #EXTINF:-1 channel-id="AUBA48000082F" tvg-id="AUBA48000082F" tvg-chno="1208" tvg-name="MovieSphere" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA48000082F_20261013T051252SQUARE.png" group-title="Movies",MovieSphere
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBA48000082F&f=.m3u8
 #EXTINF:-1 channel-id="AU9000078T" tvg-id="AU9000078T" tvg-chno="1139" tvg-name="Mr Bean Animated" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU9000078T_20260812T040955SQUARE.png" group-title="Entertainment",Mr Bean Animated
@@ -367,12 +365,12 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU2100003MU&f=.m3u8
 #EXTINF:-1 channel-id="AU2900002I6" tvg-id="AU2900002I6" tvg-chno="1608" tvg-name="That's 60s" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU2900002I6_20261026T044019SQUARE.png" group-title="Music",That's 60s
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU2900002I6&f=.m3u8
+#EXTINF:-1 channel-id="AUBA4000012P6" tvg-id="AUBA4000012P6" tvg-chno="1606" tvg-name="That's 70s" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA4000012P6_20260812T042215SQUARE.png" group-title="Music",That's 70s
+https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBA4000012P6&f=.m3u8
 #EXTINF:-1 channel-id="AUBA40000130S" tvg-id="AUBA40000130S" tvg-chno="1605" tvg-name="That's 80s" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA40000130S_20260812T042221SQUARE.png" group-title="Music",That's 80s
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBA40000130S&f=.m3u8
 #EXTINF:-1 channel-id="AU2900003SO" tvg-id="AU2900003SO" tvg-chno="1602" tvg-name="That's 90s 00s" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU2900003SO_20261026T044022SQUARE.png" group-title="Music",That's 90s 00s
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AU2900003SO&f=.m3u8
-#EXTINF:-1 channel-id="AUBA4000012P6" tvg-id="AUBA4000012P6" tvg-chno="1606" tvg-name="That's Christmas" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA4000012P6_20260812T042215SQUARE.png" group-title="Music",That's Christmas
-https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBA4000012P6&f=.m3u8
 #EXTINF:-1 channel-id="AUBA40000143R" tvg-id="AUBA40000143R" tvg-chno="1611" tvg-name="That's ROCK" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA40000143R_20260812T043218SQUARE.png" group-title="Music",That's ROCK
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-AUBA40000143R&f=.m3u8
 #EXTINF:-1 channel-id="AUBA3900019ON" tvg-id="AUBA3900019ON" tvg-chno="1726" tvg-name="The Archive" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AUBA3900019ON_20260812T043224SQUARE.png" group-title="International",The Archive
