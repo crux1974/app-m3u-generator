@@ -196,6 +196,28 @@ async function resolveJmp(u, env) {
   return hit ? hit.l : u;
 }
 
+// Плейлист зі слабкого сервера каналу (relay=1): тримаємо останню відповідь у пам'яті. До 1,5 с —
+// віддаємо її, до 4 с — віддаємо й оновлюємо у фоні, старішу — чекаємо свіжу (а якщо джерело впало —
+// віддаємо останню). Так плеєр, що питає плейлист кожні 2 с, не чекає по 2–20 с.
+async function swFetch(u, ctx) {
+  const memo = globalThis.__sw || (globalThis.__sw = new Map());
+  let hit = memo.get(u);
+  const go = () => ({ t: Date.now(), n: 0, p: fetch(u, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow",
+    signal: AbortSignal.timeout(15000) }).then(async (r) => { if (!r.ok) throw new Error("s" + r.status); return { s: r.status, b: await r.text() }; }) });
+  if (!hit || hit.bad || (Date.now() - hit.t > 4000 && !hit.n)) {
+    const old = hit && !hit.bad ? hit : null;
+    hit = go(); if (memo.size > 100) memo.clear(); memo.set(u, hit);
+    try { const v = await hit.p; return new Response(v.b, { status: v.s }); }
+    catch (e) { if (old) { memo.set(u, old); const v = await old.p; return new Response(v.b, { status: v.s }); } hit.bad = 1; throw e; }
+  }
+  if (Date.now() - hit.t > 1500 && !hit.n) {
+    hit.n = 1; const nx = go();
+    const w = nx.p.then(() => { memo.set(u, nx); }).catch(() => { hit.n = 0; });
+    if (ctx) ctx.waitUntil(w);
+  }
+  const v = await hit.p; return new Response(v.b, { status: v.s });
+}
+
 // країни, де шматочки Samsung напряму не грають — їм шматочки йдуть через воркер
 const RELAY_COUNTRIES = ["UA"];
 
@@ -601,7 +623,7 @@ export default {
 
     let resp;
     try {
-      resp = await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
+      resp = url.searchParams.get("relay") === "1" ? await swFetch(src, ctx) : await fetch(src, { headers: { "User-Agent": UA }, redirect: "follow" });
     } catch (e) {
       return Response.redirect(src, 302); // джерело недоступне з воркера — нехай плеєр пробує сам
     }
