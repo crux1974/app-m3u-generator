@@ -3,7 +3,7 @@
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD4200005LE&f=.m3u8
 #EXTINF:-1 channel-id="US3900002Q7" tvg-id="US3900002Q7" tvg-chno="" tvg-name="10TV" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US3900002Q7_20260421T143914.png" group-title="News",10TV
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3900002Q7&f=.m3u8
-#EXTINF:-1 channel-id="USBD3300003ZH" tvg-id="USBD3300003ZH" tvg-chno="" tvg-name="11ALIVE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD3300003ZH_20260421T144200.png" group-title="News",11ALIVE
+#EXTINF:-1 channel-id="USBD3300003ZH" tvg-id="USBD3300003ZH" tvg-chno="" tvg-name="11ALIVE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD3300003ZH_20260421T144200.png" group-title="Documentary",11ALIVE
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD3300003ZH&f=.m3u8
 #EXTINF:-1 channel-id="USBD4200006QZ" tvg-id="USBD4200006QZ" tvg-chno="" tvg-name="12NEWS" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD4200006QZ_20250304T041409.png" group-title="News",12NEWS
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD4200006QZ&f=.m3u8
@@ -31,7 +31,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US150000550&f=.m3u8
 #EXTINF:-1 channel-id="USBD42000073E" tvg-id="USBD42000073E" tvg-chno="1831" tvg-name="60 Days In by A&E" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD42000073E_20250520T211334SQUARE.png" group-title="Crime",60 Days In by A&E
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD42000073E&f=.m3u8
-#EXTINF:-1 channel-id="USBD3000200T" tvg-id="USBD3000200T" tvg-chno="" tvg-name="6abc Philadelphia" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD3000200T_20260421T143908.png" group-title="News",6abc Philadelphia
+#EXTINF:-1 channel-id="USBD3000200T" tvg-id="USBD3000200T" tvg-chno="" tvg-name="6abc Philadelphia" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD3000200T_20260421T143908.png" group-title="Community",6abc Philadelphia
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD3000200T&f=.m3u8
 #EXTINF:-1 channel-id="USBD42000020Q" tvg-id="USBD42000020Q" tvg-chno="" tvg-name="9NEWS" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD42000020Q_20260421T144123.png" group-title="News",9NEWS
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD42000020Q&f=.m3u8
@@ -43,11 +43,11 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US90
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US4800001W5&f=.m3u8
 #EXTINF:-1 channel-id="USBC39000171G" tvg-id="USBC39000171G" tvg-chno="1112" tvg-name="ABC News Live" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC39000171G_20261104T180551SQUARE.png" group-title="News & Opinion",ABC News Live
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC39000171G&f=.m3u8
-#EXTINF:-1 channel-id="US1400002J8" tvg-id="US1400002J8" tvg-chno="" tvg-name="ABC10" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US1400002J8_20260421T144127.png" group-title="News",ABC10
+#EXTINF:-1 channel-id="US1400002J8" tvg-id="US1400002J8" tvg-chno="" tvg-name="ABC10" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US1400002J8_20260421T144127.png" group-title="Documentary",ABC10
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US1400002J8&f=.m3u8
 #EXTINF:-1 channel-id="USBD2500014ON" tvg-id="USBD2500014ON" tvg-chno="" tvg-name="ABC11 North Carolina" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD2500014ON_20261125T213719.png" group-title="News",ABC11 North Carolina
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD2500014ON&f=.m3u8
-#EXTINF:-1 channel-id="USBC4400009WT" tvg-id="USBC4400009WT" tvg-chno="" tvg-name="ABC13 Houston" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC4400009WT_20261125T213951.png" group-title="News",ABC13 Houston
+#EXTINF:-1 channel-id="USBC4400009WT" tvg-id="USBC4400009WT" tvg-chno="" tvg-name="ABC13 Houston" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC4400009WT_20261125T213951.png" group-title="Entertainment",ABC13 Houston
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC4400009WT&f=.m3u8
 #EXTINF:-1 channel-id="USBC600016FD" tvg-id="USBC600016FD" tvg-chno="" tvg-name="ABC15 Arizona" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600016FD_20261125T214415.png" group-title="News",ABC15 Arizona
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600016FD&f=.m3u8
@@ -61,7 +61,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD300019RE&f=.m3u8
 #EXTINF:-1 channel-id="USBD300018E4" tvg-id="USBD300018E4" tvg-chno="" tvg-name="ABC7 Los Angeles" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD300018E4_20260421T134021.png" group-title="News",ABC7 Los Angeles
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD300018E4&f=.m3u8
-#EXTINF:-1 channel-id="USBD300017KE" tvg-id="USBD300017KE" tvg-chno="" tvg-name="ABC7 New York" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD300017KE_20260421T144117.png" group-title="News",ABC7 New York
+#EXTINF:-1 channel-id="USBD300017KE" tvg-id="USBD300017KE" tvg-chno="" tvg-name="ABC7 New York" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD300017KE_20260421T144117.png" group-title="Community",ABC7 New York
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD300017KE&f=.m3u8
 #EXTINF:-1 channel-id="USBC600020KB" tvg-id="USBC600020KB" tvg-chno="" tvg-name="ABC7 WWSB" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600020KB_20261125T213711.png" group-title="News",ABC7 WWSB
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600020KB&f=.m3u8
@@ -259,7 +259,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD1700013GB&f=.m3u8
 #EXTINF:-1 channel-id="US2300001U1" tvg-id="US2300001U1" tvg-chno="" tvg-name="CBS News Detroit" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US2300001U1_20260421T144047.png" group-title="News",CBS News Detroit
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US2300001U1&f=.m3u8
-#EXTINF:-1 channel-id="USBD7000099T" tvg-id="USBD7000099T" tvg-chno="" tvg-name="CBS News Los Angeles" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD7000099T_20260421T144144.png" group-title="News",CBS News Los Angeles
+#EXTINF:-1 channel-id="USBD7000099T" tvg-id="USBD7000099T" tvg-chno="" tvg-name="CBS News Los Angeles" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD7000099T_20260421T144144.png" group-title="Entertainment",CBS News Los Angeles
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD7000099T&f=.m3u8
 #EXTINF:-1 channel-id="USBD1200030UU" tvg-id="USBD1200030UU" tvg-chno="" tvg-name="CBS News Miami" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD1200030UU_20260421T144034.png" group-title="News",CBS News Miami
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD1200030UU&f=.m3u8
@@ -267,7 +267,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD1200031DR&f=.m3u8
 #EXTINF:-1 channel-id="USBD12000275I" tvg-id="USBD12000275I" tvg-chno="" tvg-name="CBS News New York" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD12000275I_20260421T144217.png" group-title="News",CBS News New York
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD12000275I&f=.m3u8
-#EXTINF:-1 channel-id="USBD700005NB" tvg-id="USBD700005NB" tvg-chno="" tvg-name="CBS News Philadelphia" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD700005NB_20260421T134104.png" group-title="News",CBS News Philadelphia
+#EXTINF:-1 channel-id="USBD700005NB" tvg-id="USBD700005NB" tvg-chno="" tvg-name="CBS News Philadelphia" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD700005NB_20260421T134104.png" group-title="Entertainment",CBS News Philadelphia
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD700005NB&f=.m3u8
 #EXTINF:-1 channel-id="USBD1200029SG" tvg-id="USBD1200029SG" tvg-chno="" tvg-name="CBS News Pittsburgh" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD1200029SG_20260421T144050.png" group-title="News",CBS News Pittsburgh
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD1200029SG&f=.m3u8
@@ -431,7 +431,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3400003HI&f=.m3u8
 #EXTINF:-1 channel-id="US3400005I4" tvg-id="US3400005I4" tvg-chno="3220" tvg-name="Dungeons & Dragons: Adventures" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US3400005I4_20260421T142148SQUARE.png" group-title="Anime & Gaming",Dungeons & Dragons: Adventures
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3400005I4&f=.m3u8
-#EXTINF:-1 channel-id="US18000133I" tvg-id="US18000133I" tvg-chno="1917" tvg-name="E! Keeping Up" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US18000133I_20260707T035813.png" group-title="Entertainment",E! Keeping Up
+#EXTINF:-1 channel-id="US18000133I" tvg-id="US18000133I" tvg-chno="1917" tvg-name="E! Keeping Up" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US18000133I_20260707T035813.png" group-title="Docudrama",E! Keeping Up
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US18000133I&f=.m3u8
 #EXTINF:-1 channel-id="USBD2500012DH" tvg-id="USBD2500012DH" tvg-chno="1550" tvg-name="Ebony TV by Lionsgate" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD2500012DH_20250513T012658SQUARE.png" group-title="Action & Drama",Ebony TV by Lionsgate
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD2500012DH&f=.m3u8
@@ -541,7 +541,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3800002KX&f=.m3u8
 #EXTINF:-1 channel-id="USBD2700007BL" tvg-id="USBD2700007BL" tvg-chno="" tvg-name="FOX23 Tulsa" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD2700007BL_20261125T213912.png" group-title="News",FOX23 Tulsa
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD2700007BL&f=.m3u8
-#EXTINF:-1 channel-id="US1700012IE" tvg-id="US1700012IE" tvg-chno="" tvg-name="Fox43" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US1700012IE_20261215T094735.png" group-title="News",Fox43
+#EXTINF:-1 channel-id="US1700012IE" tvg-id="US1700012IE" tvg-chno="" tvg-name="Fox43" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US1700012IE_20261215T094735.png" group-title="Crime",Fox43
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US1700012IE&f=.m3u8
 #EXTINF:-1 channel-id="US1700011Z3" tvg-id="US1700011Z3" tvg-chno="" tvg-name="FOX61" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US1700011Z3_20260421T134051.png" group-title="News",FOX61
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US1700011Z3&f=.m3u8
@@ -559,7 +559,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USAJ
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US2000012KX&f=.m3u8
 #EXTINF:-1 channel-id="US200001137" tvg-id="US200001137" tvg-chno="1277" tvg-name="Genie K-Movie" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US200001137_20260819T010646SQUARE.png" group-title="Movies",Genie K-Movie
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US200001137&f=.m3u8
-#EXTINF:-1 channel-id="US350000563" tvg-id="US350000563" tvg-chno="2640" tvg-name="GET Comedy" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US350000563_20260421T143347.png" group-title="Holiday",GET Comedy
+#EXTINF:-1 channel-id="US350000563" tvg-id="US350000563" tvg-chno="2640" tvg-name="GET Comedy" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US350000563_20260421T143347.png" group-title="Sitcom",GET Comedy
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US350000563&f=.m3u8
 #EXTINF:-1 channel-id="USBD1200002PM" tvg-id="USBD1200002PM" tvg-chno="1455" tvg-name="get TV" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD1200002PM_20260421T134200SQUARE.png" group-title="Western & Classic TV",get TV
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD1200002PM&f=.m3u8
@@ -877,7 +877,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD1700014QU&f=.m3u8
 #EXTINF:-1 channel-id="US4000065HN" tvg-id="US4000065HN" tvg-chno="" tvg-name="N+ Univision 24/7 Los Angeles" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US4000065HN_20261106T175019.png" group-title="News",N+ Univision 24/7 Los Angeles
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US4000065HN&f=.m3u8
-#EXTINF:-1 channel-id="US40000672P" tvg-id="US40000672P" tvg-chno="" tvg-name="N+ Univision 24/7 Nueva York" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US40000672P_20261106T175026.png" group-title="Entertainment",N+ Univision 24/7 Nueva York
+#EXTINF:-1 channel-id="US40000672P" tvg-id="US40000672P" tvg-chno="" tvg-name="N+ Univision 24/7 Nueva York" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US40000672P_20261106T175026.png" group-title="News",N+ Univision 24/7 Nueva York
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US40000672P&f=.m3u8
 #EXTINF:-1 channel-id="US2000014IC" tvg-id="US2000014IC" tvg-chno="3213" tvg-name="Naruto" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US2000014IC_20260818T061229SQUARE.png" group-title="Anime & Gaming",Naruto
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US2000014IC&f=.m3u8
@@ -893,11 +893,11 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US18
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC3200005A0&f=.m3u8
 #EXTINF:-1 channel-id="USBC10000037I" tvg-id="USBC10000037I" tvg-chno="" tvg-name="NBC Boston News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC10000037I_20261125T213738.png" group-title="News",NBC Boston News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC10000037I&f=.m3u8
-#EXTINF:-1 channel-id="USBC1500002OJ" tvg-id="USBC1500002OJ" tvg-chno="" tvg-name="NBC Chicago News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1500002OJ_20261125T214233.png" group-title="News",NBC Chicago News
+#EXTINF:-1 channel-id="USBC1500002OJ" tvg-id="USBC1500002OJ" tvg-chno="" tvg-name="NBC Chicago News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1500002OJ_20261125T214233.png" group-title="Community",NBC Chicago News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1500002OJ&f=.m3u8
-#EXTINF:-1 channel-id="USBC1500006LK" tvg-id="USBC1500006LK" tvg-chno="" tvg-name="NBC Connecticut News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1500006LK_20261125T213705.png" group-title="Entertainment",NBC Connecticut News
+#EXTINF:-1 channel-id="USBC1500006LK" tvg-id="USBC1500006LK" tvg-chno="" tvg-name="NBC Connecticut News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1500006LK_20261125T213705.png" group-title="News",NBC Connecticut News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1500006LK&f=.m3u8
-#EXTINF:-1 channel-id="USBC15000058Z" tvg-id="USBC15000058Z" tvg-chno="" tvg-name="NBC Dallas Fort Worth News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC15000058Z_20261125T213846.png" group-title="Community",NBC Dallas Fort Worth News
+#EXTINF:-1 channel-id="USBC15000058Z" tvg-id="USBC15000058Z" tvg-chno="" tvg-name="NBC Dallas Fort Worth News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC15000058Z_20261125T213846.png" group-title="News",NBC Dallas Fort Worth News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC15000058Z&f=.m3u8
 #EXTINF:-1 channel-id="USBC1300007Z8" tvg-id="USBC1300007Z8" tvg-chno="" tvg-name="NBC Los Angeles News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1300007Z8_20260421T143634.png" group-title="News",NBC Los Angeles News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1300007Z8&f=.m3u8
@@ -911,7 +911,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBB
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1500003VX&f=.m3u8
 #EXTINF:-1 channel-id="USBC3200006YA" tvg-id="USBC3200006YA" tvg-chno="" tvg-name="NBC San Diego News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3200006YA_20261125T213826.png" group-title="News",NBC San Diego News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC3200006YA&f=.m3u8
-#EXTINF:-1 channel-id="USBC1500007HN" tvg-id="USBC1500007HN" tvg-chno="" tvg-name="NBC South Florida News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1500007HN_20260421T143650.png" group-title="Community",NBC South Florida News
+#EXTINF:-1 channel-id="USBC1500007HN" tvg-id="USBC1500007HN" tvg-chno="" tvg-name="NBC South Florida News" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1500007HN_20260421T143650.png" group-title="News",NBC South Florida News
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1500007HN&f=.m3u8
 #EXTINF:-1 channel-id="USBD420002446" tvg-id="USBD420002446" tvg-chno="2338" tvg-name="NBC Sports NOW" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD420002446_20250729T010447SQUARE.png" group-title="Sports & Outdoors",NBC Sports NOW
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD420002446&f=.m3u8
@@ -1101,7 +1101,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBB
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD33000180S&f=.m3u8
 #EXTINF:-1 channel-id="US4700001B4" tvg-id="US4700001B4" tvg-chno="2328" tvg-name="SLVR" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US4700001B4_20260421T143048SQUARE.png" group-title="Sports & Outdoors",SLVR
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US4700001B4&f=.m3u8
-#EXTINF:-1 channel-id="US3300014MB" tvg-id="US3300014MB" tvg-chno="" tvg-name="SLVR SoCal" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US3300014MB_20250909T002736.png" group-title="Sports",SLVR SoCal
+#EXTINF:-1 channel-id="US3300014MB" tvg-id="US3300014MB" tvg-chno="" tvg-name="SLVR SoCal" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US3300014MB_20250909T002736.png" group-title="Entertainment",SLVR SoCal
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3300014MB&f=.m3u8
 #EXTINF:-1 channel-id="US2100007V7" tvg-id="US2100007V7" tvg-chno="2623" tvg-name="Smosh" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US2100007V7_20260421T143229SQUARE.png" group-title="Comedy",Smosh
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US2100007V7&f=.m3u8
@@ -1201,7 +1201,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBB
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC4400020H7&f=.m3u8
 #EXTINF:-1 channel-id="US800015QA" tvg-id="US800015QA" tvg-chno="3825" tvg-name="Telemundo Deportes Ahora" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US800015QA_20260421T142311SQUARE.png" group-title="Latino",Telemundo Deportes Ahora
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US800015QA&f=.m3u8
-#EXTINF:-1 channel-id="USBC4400019I1" tvg-id="USBC4400019I1" tvg-chno="" tvg-name="Telemundo Florida" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC4400019I1_20260421T142239.png" group-title="Community",Telemundo Florida
+#EXTINF:-1 channel-id="USBC4400019I1" tvg-id="USBC4400019I1" tvg-chno="" tvg-name="Telemundo Florida" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC4400019I1_20260421T142239.png" group-title="Entertainment",Telemundo Florida
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC4400019I1&f=.m3u8
 #EXTINF:-1 channel-id="USBC4400021Q3" tvg-id="USBC4400021Q3" tvg-chno="" tvg-name="Telemundo Noreste" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC4400021Q3_20260421T142236.png" group-title="Entertainment",Telemundo Noreste
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC4400021Q3&f=.m3u8
@@ -1331,31 +1331,31 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US46
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBB1500001GD&f=.m3u8
 #EXTINF:-1 channel-id="US200111SU" tvg-id="US200111SU" tvg-chno="3013" tvg-name="Van Helsing" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/US200111SU_20260421T141942SQUARE.png" group-title="Sci-Fi & Horror",Van Helsing
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US200111SU&f=.m3u8
-#EXTINF:-1 channel-id="USBC600003ZY" tvg-id="USBC600003ZY" tvg-chno="" tvg-name="Very Baltimore by WBAL-TV" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600003ZY_20261125T214022.png" group-title="Documentary",Very Baltimore by WBAL-TV
+#EXTINF:-1 channel-id="USBC600003ZY" tvg-id="USBC600003ZY" tvg-chno="" tvg-name="Very Baltimore by WBAL-TV" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600003ZY_20261125T214022.png" group-title="News",Very Baltimore by WBAL-TV
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600003ZY&f=.m3u8
-#EXTINF:-1 channel-id="USBC6000095O" tvg-id="USBC6000095O" tvg-chno="" tvg-name="Very Carolina by WXII" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC6000095O_20261125T214026.png" group-title="Cooking",Very Carolina by WXII
+#EXTINF:-1 channel-id="USBC6000095O" tvg-id="USBC6000095O" tvg-chno="" tvg-name="Very Carolina by WXII" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC6000095O_20261125T214026.png" group-title="News",Very Carolina by WXII
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC6000095O&f=.m3u8
 #EXTINF:-1 channel-id="USBC210001762" tvg-id="USBC210001762" tvg-chno="" tvg-name="Very Iowa by KCCI" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC210001762_20261125T213919.png" group-title="News",Very Iowa by KCCI
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC210001762&f=.m3u8
-#EXTINF:-1 channel-id="USBC60000489" tvg-id="USBC60000489" tvg-chno="" tvg-name="Very Kansas City by KMBC/KCWE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC60000489_20261125T213822.png" group-title="Documentary",Very Kansas City by KMBC/KCWE
+#EXTINF:-1 channel-id="USBC60000489" tvg-id="USBC60000489" tvg-chno="" tvg-name="Very Kansas City by KMBC/KCWE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC60000489_20261125T213822.png" group-title="Travel",Very Kansas City by KMBC/KCWE
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC60000489&f=.m3u8
-#EXTINF:-1 channel-id="USBC21000187L" tvg-id="USBC21000187L" tvg-chno="" tvg-name="Very Maine by WMTW" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC21000187L_20261125T213646.png" group-title="Documentary",Very Maine by WMTW
+#EXTINF:-1 channel-id="USBC21000187L" tvg-id="USBC21000187L" tvg-chno="" tvg-name="Very Maine by WMTW" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC21000187L_20261125T213646.png" group-title="News",Very Maine by WMTW
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC21000187L&f=.m3u8
-#EXTINF:-1 channel-id="USBC600005A0" tvg-id="USBC600005A0" tvg-chno="" tvg-name="Very Milwaukee by WISN 12" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600005A0_20261125T214123.png" group-title="Hobbies",Very Milwaukee by WISN 12
+#EXTINF:-1 channel-id="USBC600005A0" tvg-id="USBC600005A0" tvg-chno="" tvg-name="Very Milwaukee by WISN 12" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600005A0_20261125T214123.png" group-title="News",Very Milwaukee by WISN 12
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600005A0&f=.m3u8
 #EXTINF:-1 channel-id="USBC600007NW" tvg-id="USBC600007NW" tvg-chno="" tvg-name="Very New Mexico by KOAT" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600007NW_20261125T213734.png" group-title="News",Very New Mexico by KOAT
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600007NW&f=.m3u8
 #EXTINF:-1 channel-id="USBC600006OO" tvg-id="USBC600006OO" tvg-chno="" tvg-name="Very Oklahoma by KOCO" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600006OO_20261125T214407.png" group-title="News",Very Oklahoma by KOCO
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600006OO&f=.m3u8
-#EXTINF:-1 channel-id="USBC3600017DT" tvg-id="USBC3600017DT" tvg-chno="" tvg-name="Very Orlando by WESH 2" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3600017DT_20260727T081010.png" group-title="Documentary",Very Orlando by WESH 2
+#EXTINF:-1 channel-id="USBC3600017DT" tvg-id="USBC3600017DT" tvg-chno="" tvg-name="Very Orlando by WESH 2" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3600017DT_20260727T081010.png" group-title="News",Very Orlando by WESH 2
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC3600017DT&f=.m3u8
-#EXTINF:-1 channel-id="USBC600008HZ" tvg-id="USBC600008HZ" tvg-chno="" tvg-name="Very Pennsylvania by WGAL" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600008HZ_20261125T214031.png" group-title="Documentary",Very Pennsylvania by WGAL
+#EXTINF:-1 channel-id="USBC600008HZ" tvg-id="USBC600008HZ" tvg-chno="" tvg-name="Very Pennsylvania by WGAL" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600008HZ_20261125T214031.png" group-title="News",Very Pennsylvania by WGAL
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600008HZ&f=.m3u8
-#EXTINF:-1 channel-id="USBC3600018E1" tvg-id="USBC3600018E1" tvg-chno="" tvg-name="Very Pittsburgh by WTAE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3600018E1_20260727T081004.png" group-title="Cooking",Very Pittsburgh by WTAE
+#EXTINF:-1 channel-id="USBC3600018E1" tvg-id="USBC3600018E1" tvg-chno="" tvg-name="Very Pittsburgh by WTAE" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3600018E1_20260727T081004.png" group-title="News",Very Pittsburgh by WTAE
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC3600018E1&f=.m3u8
 #EXTINF:-1 channel-id="USBC600002A6" tvg-id="USBC600002A6" tvg-chno="" tvg-name="Very Sacramento by KCRA" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC600002A6_20260727T081047.png" group-title="News",Very Sacramento by KCRA
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC600002A6&f=.m3u8
-#EXTINF:-1 channel-id="USBC3600016PW" tvg-id="USBC3600016PW" tvg-chno="" tvg-name="Very South Florida by WPBF" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3600016PW_20260727T081016.png" group-title="News",Very South Florida by WPBF
+#EXTINF:-1 channel-id="USBC3600016PW" tvg-id="USBC3600016PW" tvg-chno="" tvg-name="Very South Florida by WPBF" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC3600016PW_20260727T081016.png" group-title="Documentary",Very South Florida by WPBF
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC3600016PW&f=.m3u8
 #EXTINF:-1 channel-id="USBD300011KQ" tvg-id="USBD300011KQ" tvg-chno="4388" tvg-name="Vevo '70s" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD300011KQ_20260303T094202SQUARE.png" group-title="Music",Vevo '70s
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD300011KQ&f=.m3u8
@@ -1423,7 +1423,7 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USAJ3400014LK&f=.m3u8
 #EXTINF:-1 channel-id="USBC3200020QF" tvg-id="USBC3200020QF" tvg-chno="1420" tvg-name="Western Bound" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC3200020QF_20250623T224734SQUARE.png" group-title="Western & Classic TV",Western Bound
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC3200020QF&f=.m3u8
-#EXTINF:-1 channel-id="USBD3500046GS" tvg-id="USBD3500046GS" tvg-chno="" tvg-name="WFAA" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD3500046GS_20260421T144227.png" group-title="Documentary",WFAA
+#EXTINF:-1 channel-id="USBD3500046GS" tvg-id="USBD3500046GS" tvg-chno="" tvg-name="WFAA" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBD3500046GS_20260421T144227.png" group-title="News",WFAA
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD3500046GS&f=.m3u8
 #EXTINF:-1 channel-id="US3300001TG" tvg-id="US3300001TG" tvg-chno="" tvg-name="WFMY News 2" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US3300001TG_20260421T143927.png" group-title="News",WFMY News 2
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3300001TG&f=.m3u8
@@ -1547,11 +1547,11 @@ https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBD
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1000016W4&f=.m3u8
 #EXTINF:-1 channel-id="US300004UN" tvg-id="US300004UN" tvg-chno="" tvg-name="WRAL News+" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US300004UN_20260421T143855.png" group-title="News",WRAL News+
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US300004UN&f=.m3u8
-#EXTINF:-1 channel-id="USBC1000013YH" tvg-id="USBC1000013YH" tvg-chno="" tvg-name="WSB Atlanta" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1000013YH_20261125T214211.png" group-title="News",WSB Atlanta
+#EXTINF:-1 channel-id="USBC1000013YH" tvg-id="USBC1000013YH" tvg-chno="" tvg-name="WSB Atlanta" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1000013YH_20261125T214211.png" group-title="Documentary",WSB Atlanta
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1000013YH&f=.m3u8
 #EXTINF:-1 channel-id="US3200006RV" tvg-id="US3200006RV" tvg-chno="" tvg-name="WSBT News South Bend" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US3200006RV_20260421T143939.png" group-title="News",WSBT News South Bend
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3200006RV&f=.m3u8
-#EXTINF:-1 channel-id="USBC1000017D8" tvg-id="USBC1000017D8" tvg-chno="" tvg-name="WSOC Charlotte" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1000017D8_20261125T214058.png" group-title="Community",WSOC Charlotte
+#EXTINF:-1 channel-id="USBC1000017D8" tvg-id="USBC1000017D8" tvg-chno="" tvg-name="WSOC Charlotte" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1000017D8_20261125T214058.png" group-title="News",WSOC Charlotte
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-USBC1000017D8&f=.m3u8
 #EXTINF:-1 channel-id="US3200007XN" tvg-id="US3200007XN" tvg-chno="" tvg-name="WTOV News Steubenville" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/US3200007XN_20261125T214341.png" group-title="News",WTOV News Steubenville
 https://best.vital-shevchuk.workers.dev/best?u=https%3A%2F%2Fjmp2.uk%2Fstvp-US3200007XN&f=.m3u8
